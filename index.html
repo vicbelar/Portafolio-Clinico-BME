@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Portafolio Clínico BME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+
+  <main class="login-card">
+    <header class="login-card__head">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <h1>INICIO</h1>
+      <p>Portafolio Clínico · Ingeniería Biomédica</p>
+    </header>
+
+    <form class="login-form" id="login-form" novalidate>
+      <div class="field">
+        <label for="centro">Centro Médico</label>
+        <input id="centro" name="centro" type="text" autocomplete="organization" placeholder="Nombre del centro médico" required>
+      </div>
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" placeholder="Nombre de usuario" required>
+      </div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button type="submit" class="btn btn--primary">
+        Ingresar
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <p class="login-foot">Uso exclusivo del personal clínico y técnico autorizado.</p>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const centro = this.centro.value.trim();
+      const usuario = this.usuario.value.trim();
+      if (!centro || !usuario) {
+        document.getElementById("form-error").textContent = "Complete el centro médico y el usuario para continuar.";
+        return;
+      }
+      Sesion.guardar({ centro, usuario });
+      window.location.href = "contingencia.html";
+    });
+  </script>
+</body>
+</html>

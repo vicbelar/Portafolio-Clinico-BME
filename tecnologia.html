@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnología · UCI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- MENÚ IZQUIERDO -->
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="sidebar__brand" href="contingencia.html">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <div><strong>Portafolio Clínico</strong><span>Ingeniería Biomédica</span></div>
+    </a>
+    <div class="sidebar__label">Ruta</div>
+    <ul class="tree" id="tree"></ul>
+
+    <div class="sidebar__foot">
+      <a href="contingencia.html#tecnologias">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Volver
+      </a>
+      <button type="button" class="logout" data-logout>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" type="button" aria-label="Abrir menú">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar__session">
+        <span>Centro médico: <b id="s-centro"></b></span>
+        <span>Usuario: <b id="s-usuario"></b></span>
+      </div>
+      <span class="badge badge--alert">Contingencia activa</span>
+    </header>
+
+    <div class="content-wrap">
+      <main>
+        <div class="page-head">
+          <div class="eyebrow">Tecnología</div>
+          <h1 id="eq-titulo"></h1>
+        </div>
+
+        <!-- 01 TECNOLOGÍA -->
+        <section class="section" id="tecnologia">
+          <div class="section__head"><span class="section__num">01</span><h2>Tecnología</h2></div>
+          <div id="eq-descripcion"></div>
+        </section>
+
+        <!-- 02 MANUALES -->
+        <section class="section" id="manuales">
+          <div class="section__head"><span class="section__num">02</span><h2>Manuales</h2></div>
+          <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));" id="eq-manuales"></div>
+        </section>
+
+        <!-- 03 NORMATIVA -->
+        <section class="section" id="normativa">
+          <div class="section__head"><span class="section__num">03</span><h2>Normativa</h2></div>
+          <div id="eq-normativa"></div>
+        </section>
+      </main>
+
+      <!-- BOTONES DE SECCIÓN (fijos al hacer scroll) -->
+      <nav class="rightnav" aria-label="Secciones de la página">
+        <div class="rightnav__inner">
+          <div class="rightnav__title">En esta página</div>
+          <a href="#tecnologia">Tecnología</a>
+          <a href="#manuales">Manuales</a>
+          <a href="#normativa">Normativa</a>
+        </div>
+      </nav>
+    </div>
+
+    <footer class="site-foot">© <span id="anio"></span> Portafolio Clínico BME</footer>
+  </div>
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";
+  const eq = EQUIPOS[id];
+
+  if (iniciarPagina({ equipo: id })) {
+    document.title = eq.nombre + " · Tecnología UCI";
+    document.getElementById("eq-titulo").textContent = eq.titulo;
+
+    textoOPendiente(document.getElementById("eq-descripcion"), eq.descripcion,
+      "Contenido pendiente: descripción del equipo, función en la UCI y consideraciones ante la falla HVAC.");
+    textoOPendiente(document.getElementById("eq-normativa"), eq.normativa,
+      "Contenido pendiente: normativa aplicable a este equipo.");
+
+    const docIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
+    const capIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>';
+    const dlIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+
+    const manuales = [
+      { titulo: "Manual técnico", archivo: eq.manuales.tecnico, icono: docIcon },
+      { titulo: "Capacitación de Personal", archivo: eq.manuales.capacitacion, icono: capIcon }
+    ];
+
+    document.getElementById("eq-manuales").innerHTML = manuales.map(m => m.archivo
+      ? `<a class="manual-btn" href="${m.archivo}" download>
+           <div class="manual-btn__icon">${m.icono}</div>
+           <div class="manual-btn__text"><strong>${m.titulo}</strong><small>Descargar documento</small></div>
+           <span class="manual-btn__dl">${dlIcon}</span>
+         </a>`
+      : `<div class="manual-btn is-disabled" aria-disabled="true">
+           <div class="manual-btn__icon">${m.icono}</div>
+           <div class="manual-btn__text"><strong>${m.titulo}</strong><small>Disponible próximamente</small></div>
+           <span class="manual-btn__dl">${dlIcon}</span>
+         </div>`
+    ).join("");
+  }
+</script>
+</body>
+</html>
