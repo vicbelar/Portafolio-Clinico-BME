@@ -22,26 +22,28 @@ function renderArbol(equipoActual) {
   const cont = document.getElementById("tree");
   if (!cont) return;
 
+  // estado: "done" (recorrido), "current" (donde estoy), "next" (siguiente opción)
   const pasos = [
-    { nombre: "Contingencia" },
-    { nombre: "UCI" },
-    { nombre: "Falla en el sistema HVAC", href: "contingencia.html" }
+    { nombre: "Contingencia", estado: "done" },
+    { nombre: "UCI", estado: "done" },
+    { nombre: "Falla en el sistema HVAC", href: "contingencia.html", estado: equipoActual ? "done" : "current" },
+    { nombre: "Tecnología", href: "contingencia.html#tecnologias", estado: equipoActual ? "current" : "next" }
   ];
-  if (equipoActual) pasos.push({ nombre: "Tecnología", href: "contingencia.html#tecnologias", equipos: true });
 
-  cont.innerHTML = pasos.map((p, i) => {
-    const actual = i === pasos.length - 1;
-    const nombre = p.href && !(actual && !equipoActual)
+  cont.innerHTML = pasos.map(p => {
+    const esPaginaActual = p.estado === "current" && !equipoActual;
+    const nombre = p.href && !esPaginaActual
       ? `<a class="step__name" href="${p.href}">${p.nombre}</a>`
-      : `<span class="step__name"${actual ? ' aria-current="page"' : ""}>${p.nombre}</span>`;
+      : `<span class="step__name"${esPaginaActual ? ' aria-current="page"' : ""}>${p.nombre}</span>`;
 
-    const sub = p.equipos
+    // La lista de equipos solo aparece cuando ya se eligió una tecnología
+    const sub = p.nombre === "Tecnología" && equipoActual
       ? `<ul class="step__sub">${Object.entries(EQUIPOS).map(([id, eq]) =>
           `<li><a href="tecnologia.html?equipo=${id}"${id === equipoActual ? ' class="is-current" aria-current="page"' : ""}>${eq.nombre}</a></li>`
         ).join("")}</ul>`
       : "";
 
-    return `<li class="step ${actual ? "is-current" : "is-done"}"><span class="step__dot"></span>${nombre}${sub}</li>`;
+    return `<li class="step is-${p.estado}"><span class="step__dot"></span>${nombre}${sub}</li>`;
   }).join("");
 }
 
@@ -66,7 +68,32 @@ function activarScrollSpy() {
 
   window.addEventListener("scroll", marcar, { passive: true });
   window.addEventListener("resize", marcar);
-  marcar();
+  window.addEventListener("load", marcar);
+  requestAnimationFrame(marcar); // después de que la página termine de cargar su contenido
+}
+
+/* Botón "Contingencia activa / inactiva": cambia con cada clic y se recuerda entre páginas */
+function activarEstadoContingencia() {
+  const btn = document.getElementById("estado-contingencia");
+  if (!btn) return;
+  const KEY = "bme-contingencia";
+
+  const pintar = activa => {
+    btn.textContent = activa ? "Contingencia activa" : "Contingencia inactiva";
+    btn.classList.toggle("badge--alert", activa);
+    btn.classList.toggle("badge--ok", !activa);
+    btn.setAttribute("aria-pressed", String(activa));
+  };
+
+  let activa = true;
+  try { activa = sessionStorage.getItem(KEY) !== "inactiva"; } catch (e) { /* sin almacenamiento */ }
+  pintar(activa);
+
+  btn.addEventListener("click", () => {
+    activa = !activa;
+    pintar(activa);
+    try { sessionStorage.setItem(KEY, activa ? "activa" : "inactiva"); } catch (e) { /* sin almacenamiento */ }
+  });
 }
 
 /* Inicialización común de las páginas internas */
@@ -78,9 +105,9 @@ function iniciarPagina({ equipo = null } = {}) {
   }
 
   document.getElementById("s-centro").textContent = sesion.centro;
-  document.getElementById("s-usuario").textContent = sesion.usuario;
 
   renderArbol(equipo);
+  activarEstadoContingencia();
   activarScrollSpy();
 
   document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => Sesion.cerrar()));

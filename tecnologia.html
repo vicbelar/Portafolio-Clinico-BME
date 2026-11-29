@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -16,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <img src="img/logo.svg" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -42,9 +43,8 @@
       </button>
       <div class="topbar__session">
         <span>Centro médico: <b id="s-centro"></b></span>
-        <span>Usuario: <b id="s-usuario"></b></span>
       </div>
-      <span class="badge badge--alert">Contingencia activa</span>
+      <button type="button" class="badge badge--alert" id="estado-contingencia" aria-pressed="true" title="Cambiar estado de la contingencia">Contingencia activa</button>
     </header>
 
     <div class="content-wrap">

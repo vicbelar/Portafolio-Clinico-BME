@@ -57,6 +57,7 @@ a { color: inherit; }
   flex-shrink: 0;
 }
 .brand-mark svg { width: 26px; height: 26px; }
+.brand-mark img { width: 86%; height: 86%; display: block; }
 
 /* ---------------- LOGIN ---------------- */
 
@@ -88,9 +89,11 @@ a { color: inherit; }
   text-align: center;
 }
 .login-card__head .brand-mark {
+  width: 76px; height: 76px;
   margin: 0 auto 16px;
-  background: rgba(255, 255, 255, .14);
-  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #8fcfd2, #5fa7ae);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
 }
 .login-card__head h1 { font-size: 2.1rem; }
 .login-card__head p { margin: 6px 0 0; opacity: .85; font-size: .95rem; }
@@ -170,10 +173,9 @@ a { color: inherit; }
   text-decoration: none;
 }
 .sidebar__brand .brand-mark {
-  width: 48px; height: 48px; border-radius: 12px;
-  background: var(--teal-300); color: var(--navy-800);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(160deg, #8fcfd2, #5fa7ae);
 }
-.sidebar__brand .brand-mark svg { width: 22px; height: 22px; }
 .sidebar__brand strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: #fff; line-height: 1.2; }
 .sidebar__brand span { font-size: .85rem; color: #aebccb; }
 
@@ -216,6 +218,16 @@ a { color: inherit; }
 }
 a.step__name:hover { color: #fff; }
 .step.is-current > .step__name { color: #fff; font-weight: 600; }
+
+/* Siguiente opción disponible (aún no elegida) */
+.step.is-next .step__dot { background: transparent; border-color: rgba(183, 196, 210, .45); }
+.step:has(+ .step.is-next)::before {
+  background: none;
+  border-left: 2px dashed rgba(183, 196, 210, .3);
+  width: 0;
+}
+.step.is-next > .step__name { color: #93a4b6; }
+.step.is-next > a.step__name:hover { color: #fff; }
 
 .step__sub { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
 .step__sub a {
@@ -276,8 +288,12 @@ a.step__name:hover { color: #fff; }
   font-size: .8rem; font-weight: 600;
   white-space: nowrap;
 }
+button.badge { font-family: inherit; border: 1px solid transparent; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+button.badge:hover { border-color: currentColor; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .badge--alert { background: var(--alert-100); color: var(--alert-600); }
-.badge--alert::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge--ok { background: #e7f3ec; color: #2f7a4f; }
+.badge--ok::before { background: transparent; border: 1.5px solid currentColor; }
 
 .content-wrap {
   display: grid;
