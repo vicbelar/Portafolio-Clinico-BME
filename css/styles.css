@@ -20,7 +20,7 @@
   --text: #16222f;
   --text-muted: #5f6d7e;
 
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --serif: "Inter", "Segoe UI", system-ui, sans-serif; /* títulos: misma fuente que el texto */
   --sans: "Inter", "Segoe UI", system-ui, sans-serif;
 
   --radius: 14px;
@@ -44,7 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.2; margin: 0; letter-spacing: -.02em; }
 
 a { color: inherit; }
 
