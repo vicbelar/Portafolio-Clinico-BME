@@ -16,33 +16,33 @@ const Sesion = {
   }
 };
 
-/* Árbol de navegación del menú izquierdo */
+/* Seguimiento (línea de pasos) del menú izquierdo.
+   La lista de equipos solo aparece cuando ya se eligió una tecnología. */
 function renderArbol(equipoActual) {
   const cont = document.getElementById("tree");
   if (!cont) return;
 
-  const enContingencia = !equipoActual;
-  const items = Object.entries(EQUIPOS).map(([id, eq]) => {
-    const clase = id === equipoActual ? ' class="is-current" aria-current="page"' : "";
-    return `<li><a href="tecnologia.html?equipo=${id}"${clase}>${eq.nombre}</a></li>`;
-  }).join("");
+  const pasos = [
+    { nombre: "Contingencia" },
+    { nombre: "UCI" },
+    { nombre: "Falla en el sistema HVAC", href: "contingencia.html" }
+  ];
+  if (equipoActual) pasos.push({ nombre: "Tecnología", href: "contingencia.html#tecnologias", equipos: true });
 
-  cont.innerHTML = `
-    <li><span class="is-ancestor">Contingencia</span>
-      <ul>
-        <li><span class="is-ancestor">UCI</span>
-          <ul>
-            <li><a href="contingencia.html"${enContingencia ? ' class="is-current" aria-current="page"' : ' class="is-ancestor"'}>Falla en el sistema HVAC</a>
-              <ul>
-                <li><a href="contingencia.html#tecnologias"${equipoActual ? ' class="is-ancestor"' : ""}>Tecnología</a>
-                  <ul>${items}</ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </li>`;
+  cont.innerHTML = pasos.map((p, i) => {
+    const actual = i === pasos.length - 1;
+    const nombre = p.href && !(actual && !equipoActual)
+      ? `<a class="step__name" href="${p.href}">${p.nombre}</a>`
+      : `<span class="step__name"${actual ? ' aria-current="page"' : ""}>${p.nombre}</span>`;
+
+    const sub = p.equipos
+      ? `<ul class="step__sub">${Object.entries(EQUIPOS).map(([id, eq]) =>
+          `<li><a href="tecnologia.html?equipo=${id}"${id === equipoActual ? ' class="is-current" aria-current="page"' : ""}>${eq.nombre}</a></li>`
+        ).join("")}</ul>`
+      : "";
+
+    return `<li class="step ${actual ? "is-current" : "is-done"}"><span class="step__dot"></span>${nombre}${sub}</li>`;
+  }).join("");
 }
 
 /* Resalta el botón lateral de la sección visible */

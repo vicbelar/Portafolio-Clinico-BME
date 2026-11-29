@@ -184,22 +184,50 @@ a { color: inherit; }
   color: #8fa0b3; padding: 0 8px 12px;
 }
 
-.tree { list-style: none; margin: 0; padding: 0; font-size: .97rem; }
-.tree ul { list-style: none; margin: 0; padding-left: 14px; }
-.tree a, .tree span {
+/* Seguimiento: línea de pasos */
+.steps { list-style: none; margin: 0; padding: 0 8px; }
+.step { position: relative; padding: 0 0 20px 30px; }
+.step::before {                       /* línea que une los pasos */
+  content: "";
+  position: absolute; left: 7px; top: 20px; bottom: 2px;
+  width: 2px; border-radius: 2px;
+  background: rgba(127, 196, 200, .35);
+}
+.step:last-child { padding-bottom: 0; }
+.step:last-child::before { display: none; }
+
+.step__dot {
+  position: absolute; left: 1px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--navy-800);
+  border: 2px solid rgba(127, 196, 200, .7);
+}
+.step.is-current .step__dot {
+  left: 0; top: 5px; width: 16px; height: 16px;
+  background: var(--teal-300); border-color: var(--teal-300);
+  box-shadow: 0 0 0 5px rgba(127, 196, 200, .18);
+}
+
+.step__name {
   display: block;
-  padding: 7px 10px;
-  border-radius: 8px;
+  font-size: .97rem; line-height: 1.5;
+  color: #b7c4d2;
   text-decoration: none;
-  color: #c3cfdb;
 }
-.tree a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
-.tree .is-ancestor { color: #eef3f8; }
-.tree .is-current {
-  color: #fff; font-weight: 600;
-  background: rgba(127, 196, 200, .14);
-  box-shadow: inset 3px 0 0 var(--teal-300);
+a.step__name:hover { color: #fff; }
+.step.is-current > .step__name { color: #fff; font-weight: 600; }
+
+.step__sub { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+.step__sub a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: .93rem;
+  color: #b7c4d2;
+  text-decoration: none;
 }
+.step__sub a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.step__sub a.is-current { background: rgba(127, 196, 200, .16); color: #fff; font-weight: 600; }
 
 .sidebar__foot {
   margin-top: auto;
