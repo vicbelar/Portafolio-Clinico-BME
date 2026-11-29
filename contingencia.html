@@ -6,7 +6,7 @@
   <title>Falla en el sistema HVAC · UCI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,10 +18,10 @@
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
       </div>
-      <div><strong>Portafolio Clínico</strong><span>Ingeniería Biomédica</span></div>
+      <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
-    <div class="sidebar__label">Ruta</div>
-    <ul class="tree" id="tree"></ul>
+    <nav class="sidebar__nav"><div class="sidebar__label">Navegación</div>
+    <ul class="tree" id="tree"></ul></nav>
 
     <div class="sidebar__foot">
       <a href="index.html">
@@ -57,27 +57,27 @@
 
         <!-- 01 CONTEXTO -->
         <section class="section" id="contexto">
-          <div class="section__head"><span class="section__num">01</span><h2>Contexto</h2></div>
+          <h2>Contexto</h2>
           <!-- Reemplazar el párrafo siguiente por el contenido real -->
           <p class="placeholder">Contenido pendiente: describir la situación, el alcance de la falla y su impacto en la UCI.</p>
         </section>
 
         <!-- 02 TECNOLOGÍAS -->
         <section class="section" id="tecnologias">
-          <div class="section__head"><span class="section__num">02</span><h2>Tecnologías</h2></div>
-          <p>Seleccione un equipo para revisar su información técnica, manuales y normativa.</p>
+          <h2>Tecnologías</h2>
+          <p class="intro">Seleccione un equipo para revisar su información técnica, manuales y normativa.</p>
           <div class="card-grid" id="equipos"></div>
         </section>
 
         <!-- 03 PROTOCOLO -->
         <section class="section" id="protocolo">
-          <div class="section__head"><span class="section__num">03</span><h2>Protocolo</h2></div>
+          <h2>Protocolo</h2>
           <p class="placeholder">Contenido pendiente: detallar los pasos del protocolo de actuación ante la contingencia.</p>
         </section>
 
         <!-- 04 NORMATIVA -->
         <section class="section" id="normativa">
-          <div class="section__head"><span class="section__num">04</span><h2>Normativa</h2></div>
+          <h2>Normativa</h2>
           <p class="placeholder">Contenido pendiente: indicar la normativa aplicable.</p>
         </section>
       </main>
@@ -94,7 +94,7 @@
       </nav>
     </div>
 
-    <footer class="site-foot">© <span id="anio"></span> Portafolio Clínico BME</footer>
+    <footer class="site-foot">© <span id="anio"></span> Gestión Clínica · Seguimiento de contingencias</footer>
   </div>
 </div>
 
@@ -103,12 +103,12 @@
 <script>
   if (iniciarPagina()) {
     document.getElementById("equipos").innerHTML = Object.entries(EQUIPOS).map(([id, eq]) => `
-      <a class="equip-card" href="tecnologia.html?equipo=${id}">
-        <div class="equip-card__icon">${ICONOS[id]}</div>
+      <a class="tile" href="tecnologia.html?equipo=${id}">
+        <div class="tile__icon">${ICONOS[id]}</div>
         <strong>${eq.nombre}</strong>
-        <span>Ver ficha
+        <small>Ver ficha
           <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
+        </small>
       </a>`).join("");
   }
 </script>

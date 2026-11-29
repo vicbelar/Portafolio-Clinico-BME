@@ -6,7 +6,7 @@
   <title>Tecnología · UCI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,10 +18,10 @@
       <div class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
       </div>
-      <div><strong>Portafolio Clínico</strong><span>Ingeniería Biomédica</span></div>
+      <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
-    <div class="sidebar__label">Ruta</div>
-    <ul class="tree" id="tree"></ul>
+    <nav class="sidebar__nav"><div class="sidebar__label">Navegación</div>
+    <ul class="tree" id="tree"></ul></nav>
 
     <div class="sidebar__foot">
       <a href="contingencia.html#tecnologias">
@@ -56,19 +56,19 @@
 
         <!-- 01 TECNOLOGÍA -->
         <section class="section" id="tecnologia">
-          <div class="section__head"><span class="section__num">01</span><h2>Tecnología</h2></div>
+          <h2>Tecnología</h2>
           <div id="eq-descripcion"></div>
         </section>
 
         <!-- 02 MANUALES -->
         <section class="section" id="manuales">
-          <div class="section__head"><span class="section__num">02</span><h2>Manuales</h2></div>
-          <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));" id="eq-manuales"></div>
+          <h2>Manuales</h2>
+          <div class="card-grid card-grid--wide" id="eq-manuales"></div>
         </section>
 
         <!-- 03 NORMATIVA -->
         <section class="section" id="normativa">
-          <div class="section__head"><span class="section__num">03</span><h2>Normativa</h2></div>
+          <h2>Normativa</h2>
           <div id="eq-normativa"></div>
         </section>
       </main>
@@ -84,7 +84,7 @@
       </nav>
     </div>
 
-    <footer class="site-foot">© <span id="anio"></span> Portafolio Clínico BME</footer>
+    <footer class="site-foot">© <span id="anio"></span> Gestión Clínica · Seguimiento de contingencias</footer>
   </div>
 </div>
 
@@ -114,15 +114,15 @@
     ];
 
     document.getElementById("eq-manuales").innerHTML = manuales.map(m => m.archivo
-      ? `<a class="manual-btn" href="${m.archivo}" download>
-           <div class="manual-btn__icon">${m.icono}</div>
-           <div class="manual-btn__text"><strong>${m.titulo}</strong><small>Descargar documento</small></div>
-           <span class="manual-btn__dl">${dlIcon}</span>
+      ? `<a class="tile" href="${m.archivo}" download>
+           <div class="tile__icon">${m.icono}</div>
+           <strong>${m.titulo}</strong>
+           <small>${dlIcon} Descargar documento</small>
          </a>`
-      : `<div class="manual-btn is-disabled" aria-disabled="true">
-           <div class="manual-btn__icon">${m.icono}</div>
-           <div class="manual-btn__text"><strong>${m.titulo}</strong><small>Disponible próximamente</small></div>
-           <span class="manual-btn__dl">${dlIcon}</span>
+      : `<div class="tile is-disabled" aria-disabled="true">
+           <div class="tile__icon">${m.icono}</div>
+           <strong>${m.titulo}</strong>
+           <small>Disponible próximamente</small>
          </div>`
     ).join("");
   }
