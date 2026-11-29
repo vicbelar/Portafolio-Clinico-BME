@@ -97,6 +97,45 @@ function activarEstadoContingencia() {
   });
 }
 
+/* Menú lateral: oculto por defecto, se abre al pasar el cursor por el borde izquierdo.
+   El botón "Fijar menú" lo deja abierto (se recuerda en este navegador). */
+function activarMenuOcultable() {
+  const sidebar = document.querySelector(".sidebar");
+  const foot = document.querySelector(".sidebar__foot");
+  if (!sidebar || !foot) return;
+
+  const handle = document.createElement("div");
+  handle.className = "sidebar__handle";
+  handle.setAttribute("aria-hidden", "true");
+  handle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+  sidebar.appendChild(handle);
+
+  const KEY = "bme-menu-fijo";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "pin-btn";
+  foot.prepend(btn);
+
+  const pintar = fijo => {
+    document.body.classList.toggle("sidebar-pinned", fijo);
+    btn.setAttribute("aria-pressed", String(fijo));
+    btn.innerHTML = (fijo
+      ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Ocultar menú'
+      : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.8V5h6v5.8l2 3.2H7z"/><path d="M8 2h8"/></svg>Fijar menú');
+  };
+
+  let fijo = false;
+  try { fijo = localStorage.getItem(KEY) === "1"; } catch (e) { /* sin almacenamiento */ }
+  pintar(fijo);
+
+  btn.addEventListener("click", () => {
+    fijo = !fijo;
+    pintar(fijo);
+    try { localStorage.setItem(KEY, fijo ? "1" : "0"); } catch (e) { /* sin almacenamiento */ }
+    if (!fijo) btn.blur(); // para que se esconda al sacar el cursor
+  });
+}
+
 /* Inicialización común de las páginas internas */
 function iniciarPagina({ equipo = null } = {}) {
   const sesion = Sesion.leer();
@@ -109,6 +148,7 @@ function iniciarPagina({ equipo = null } = {}) {
 
   renderArbol(equipo);
   activarEstadoContingencia();
+  activarMenuOcultable();
   activarScrollSpy();
 
   document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => Sesion.cerrar()));
