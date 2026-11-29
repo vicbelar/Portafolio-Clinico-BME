@@ -1,24 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Círculo blanco -->
-  <circle cx="32" cy="29" r="23" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 100 72" fill="none">
+  <defs>
+    <!-- ala izquierda: clara afuera, oscura junto al bastón -->
+    <linearGradient id="alaIzq" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#76c0aa"/>
+      <stop offset="1" stop-color="#3f8284"/>
+    </linearGradient>
+    <!-- ala derecha (se dibuja espejada): oscura afuera, clara junto al bastón -->
+    <linearGradient id="alaDer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3f7f82"/>
+      <stop offset="1" stop-color="#72bca6"/>
+    </linearGradient>
+    <linearGradient id="baston" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a7273"/>
+      <stop offset="1" stop-color="#72bca6"/>
+    </linearGradient>
+    <radialGradient id="esfera" cx=".38" cy=".35" r=".7">
+      <stop offset="0" stop-color="#7cc3ad"/>
+      <stop offset="1" stop-color="#3a7a7c"/>
+    </radialGradient>
+  </defs>
 
-  <!-- Caduceo -->
-  <g stroke="#2a6070" stroke-linecap="round" stroke-linejoin="round">
-    <!-- bastón -->
-    <path d="M32 12v25.5" stroke-width="2"/>
-    <!-- alas -->
-    <path d="M31.4 15.6c-4.2-3-9.6-3.5-14.4-1.9 3 1.9 6.5 2.8 9.4 3-1.9.5-3.8.4-5.6.1 3.2 1.7 7 2 10.6 1.2z" stroke-width="1.3" fill="#2a6070" fill-opacity=".18"/>
-    <path d="M32.6 15.6c4.2-3 9.6-3.5 14.4-1.9-3 1.9-6.5 2.8-9.4 3 1.9.5 3.8.4 5.6.1-3.2 1.7-7 2-10.6 1.2z" stroke-width="1.3" fill="#2a6070" fill-opacity=".18"/>
-    <!-- serpientes -->
-    <path d="M28.6 20.6c5.4 1.4 5.4 4.6 3.4 6.2s-4.2 3.6-1.4 5.6c2.2 1.6 2.6 3 1.4 4.4" stroke-width="1.6"/>
-    <path d="M35.4 20.6c-5.4 1.4-5.4 4.6-3.4 6.2s4.2 3.6 1.4 5.6c-2.2 1.6-2.6 3-1.4 4.4" stroke-width="1.6"/>
+  <!-- Alas -->
+  <g id="ala">
+    <path d="M49 16.5H36L1 29.5Q.4 32.6 3 33.4L13 32.2 14 35.6 22.5 37.6 24.5 37.2 27 39.2 36.5 38.2 49 34Z" fill="url(#alaIzq)"/>
+    <path d="M17.5 30.4 31 25.2M28.5 35.4 38.5 31.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
   </g>
-  <!-- cabezas de serpiente y remate -->
-  <circle cx="28.3" cy="20.5" r="1.3" fill="#2a6070"/>
-  <circle cx="35.7" cy="20.5" r="1.3" fill="#2a6070"/>
-  <circle cx="32" cy="10.2" r="2" fill="#2a6070"/>
+  <g transform="matrix(-1 0 0 1 100 0)">
+    <path d="M49 16.5H36L1 29.5Q.4 32.6 3 33.4L13 32.2 14 35.6 22.5 37.6 24.5 37.2 27 39.2 36.5 38.2 49 34Z" fill="url(#alaDer)"/>
+    <path d="M17.5 30.4 31 25.2M28.5 35.4 38.5 31.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
 
-  <!-- Arco inferior -->
-  <path d="M7 47Q32 32 57 47" stroke="#7fc4c8" stroke-width="1.4" stroke-linecap="round"/>
-  <path d="M2 50.5Q32 35 62 50.5Q32 40.5 2 50.5Z" fill="#ffffff"/>
+  <!-- Serpientes: tramos de atrás (pasan detrás del bastón) -->
+  <g stroke="#3f8082" stroke-width="3" stroke-linecap="round">
+    <path d="M39 37A11 3.2 0 0 1 61 37"/>
+    <path d="M40 46.5A10 3.8 0 0 1 60 46.5"/>
+    <path d="M43.4 55.5A6.6 3.2 0 0 1 56.6 55.5"/>
+  </g>
+
+  <!-- Bastón -->
+  <path d="M46.8 20H53.2L51.6 68Q50 70.5 48.4 68Z" fill="url(#baston)"/>
+
+  <!-- Serpientes: tramos de adelante y cabezas -->
+  <g stroke="#6cb9a3" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M61 37A11 3.2 0 0 1 39 37"/>
+    <path d="M60 46.5A10 3.8 0 0 1 40 46.5"/>
+    <path d="M56.6 55.5A6.6 3.2 0 0 1 43.4 55.5"/>
+    <!-- cabezas -->
+    <path d="M39 37C36 33.5 36.4 29 40.6 28.6"/>
+    <path d="M61 37C64 33.5 63.6 29 59.4 28.6"/>
+  </g>
+
+  <!-- Cuello, collar y esfera -->
+  <path d="M46 16H54L53.2 21H46.8Z" fill="#3a6f70"/>
+  <rect x="44.5" y="13" width="11" height="3.4" rx="1.4" fill="#4a8a88"/>
+  <circle cx="50" cy="6" r="5.8" fill="url(#esfera)"/>
 </svg>
