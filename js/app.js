@@ -24,8 +24,9 @@ function renderArbol(equipoActual) {
 
   // estado: "done" (recorrido), "current" (donde estoy), "next" (siguiente opción)
   const pasos = [
-    { nombre: "Contingencia", estado: "done" },
+    { nombre: "Área", estado: "done" },
     { nombre: "UCI", estado: "done" },
+    { nombre: "Contingencia", estado: "done" },
     { nombre: "Falla en el sistema HVAC", href: "contingencia.html", estado: equipoActual ? "done" : "current" },
     { nombre: "Tecnología", href: "contingencia.html#tecnologias", estado: equipoActual ? "current" : "next" }
   ];
