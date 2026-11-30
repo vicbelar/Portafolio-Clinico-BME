@@ -343,8 +343,6 @@ button.badge:hover { border-color: currentColor; }
 .section p { margin: 0 0 12px; font-size: .97rem; }
 .section p:last-child { margin-bottom: 0; }
 .section .intro { color: var(--text-muted); margin-bottom: 22px; }
-/* El texto corrido no se estira a todo el ancho: se lee mejor en líneas cortas */
-.section > p, .section > .list, .timeline__body > p { max-width: 78ch; }
 
 .placeholder { color: var(--text-muted); }
 
