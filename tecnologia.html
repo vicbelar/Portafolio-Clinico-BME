@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130180000" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130180000">
+  <link rel="icon" href="img/logo.svg?v=20261130200000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130200000">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130180000" alt="">
+        <img src="img/logo.svg?v=20261130200000" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -139,10 +139,17 @@
         <!-- NORMATIVA -->
         <section class="section" id="normativa">
           <h2 data-etapas="Etapa 2">Normativa</h2>
-          <h3>Nacional</h3>
-          <div class="norms" id="eq-nacional"></div>
-          <h3>Internacional</h3>
-          <div class="norms" id="eq-internacional"></div>
+          <!-- Dos columnas fijas: nacional a la izquierda, internacional a la derecha -->
+          <div class="norms-split">
+            <div class="norms-col">
+              <h3>Nacional</h3>
+              <div class="norms norms--stack" id="eq-nacional"></div>
+            </div>
+            <div class="norms-col">
+              <h3>Internacional</h3>
+              <div class="norms norms--stack" id="eq-internacional"></div>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -152,8 +159,8 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130180000"></script>
-<script src="js/app.js?v=20261130180000"></script>
+<script src="js/datos.js?v=20261130200000"></script>
+<script src="js/app.js?v=20261130200000"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";

@@ -608,6 +608,15 @@ a.tile small { color: var(--accent); font-weight: 500; }
 }
 .pill--intl { background: var(--slate-100); color: var(--navy-700); }
 
+/* Normativa de cada tecnología: nacional e internacional en dos columnas alineadas */
+.norms-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
+.norms-col > h3 { margin-top: 4px !important; }
+.norms--stack { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .norms-split { grid-template-columns: 1fr; }
+  .norms-col + .norms-col > h3 { margin-top: 28px !important; }
+}
+
 /* Referencias (APA 7) */
 .refs-note { margin: -6px 0 14px !important; font-size: .84rem !important; }
 .refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

@@ -54,7 +54,7 @@ const NORMAS = {
   "IEC 60601-2-20": "Seguridad básica y desempeño esencial de incubadoras infantiles de transporte.",
   "IEC 60601-2-27": "Seguridad básica y desempeño esencial de equipos de monitoreo electrocardiográfico.",
   "IEC 60601-2-34": "Seguridad básica y desempeño esencial de equipos de monitoreo invasivo de presión arterial.",
-  "IEC 60601-2-49": "Seguridad básica y desempeño esencial de monitores multifunción de pacientes.",
+  "IEC 80601-2-49": "Seguridad básica y desempeño esencial de monitores multifunción de pacientes (reemplaza a la IEC 60601-2-49).",
   "IEC 60601-1-8": "Requisitos generales para los sistemas de alarma de equipos médicos eléctricos.",
   "IEC 80601-2-30": "Seguridad básica y desempeño esencial de esfigmomanómetros no invasivos automatizados.",
   "ISO 81060-2": "Investigación clínica de esfigmomanómetros no invasivos automatizados.",
@@ -336,7 +336,7 @@ const EQUIPOS = {
         ["Características a exigir", "Alarmas visuales y audibles en distintos tonos, conexión a estación central, batería de respaldo, almacenamiento de datos numéricos y gráficos, facilidad de limpieza y buena ventilación."]
       ]
     },
-    normas: { nacional: ["NOM-025-SSA3-2013"], internacional: ["IEC 60601-2-27", "IEC 60601-2-34", "IEC 60601-2-49", "IEC 60601-1-8"] },
+    normas: { nacional: ["NOM-025-SSA3-2013"], internacional: ["IEC 60601-2-27", "IEC 60601-2-34", "IEC 80601-2-49", "IEC 60601-1-8"] },
     manuales: SIN_MANUALES()
   },
 
@@ -361,7 +361,7 @@ const EQUIPOS = {
       ["Alarmas", "Falla eléctrica, batería baja, desconexión del brazalete, errores de inflado y estado de las sondas."]
     ],
     contingencia: "Limpiar y desinfectar pantallas, manguitos y sensores de SpO₂; usar fundas impermeables en las zonas de contacto y revisar la disipación de calor del chasis.",
-    normas: { nacional: ["NOM-025-SSA3-2013"], internacional: ["IEC 80601-2-30", "IEC 60601-2-49"] },
+    normas: { nacional: ["NOM-025-SSA3-2013"], internacional: ["IEC 80601-2-30", "IEC 80601-2-49"] },
     manuales: SIN_MANUALES()
   },
 
@@ -567,26 +567,26 @@ const ETAPA3 = {
     criterios: [
       ["Registro sanitario COFEPRIS", "Obligatorio para uso en México", ["Vigente", 3], ["Vigente", 3], ["Vigente (reciente)", 3]],
       ["Aprobación de la FDA", "Referencia internacional", ["Autorizado (510(k))", 3], ["Autorizado (510(k))", 3], ["Autorizado (510(k))", 3]],
-      ["Modos ventilatorios", "Invasiva y no invasiva; control por volumen y presión", ["A/C VC, A/C PC, PRVC, SIMV, CPAP/PS y SBT; opcionales APRV, BiLevel y VNI", 2], ["Por volumen, por presión (BIPAP, APRV, PSV) y espontáneos (CPAP/PS, VS, PPS)", 3], ["V-A/C, P-A/C, SIMV, DuoLevel, CPAP, PSV, APRV, PRVC, AMV, nCPAP y VNI", 2]],
+      ["Modos ventilatorios", "Invasiva y no invasiva; control por volumen y presión", ["Base: A/C VC, A/C PC, A/C PRVC, SIMV VC, SIMV PC, CPAP/PS y SBT. Opcionales: APRV, BiLevel, BiLevel VG, SIMV PRVC, VS y VNI", 2], ["Por volumen: VC-CMV, VC-AC, VC-SIMV y VC-MMV. Por presión: PC-CMV, PC-AC, PC-BIPAP/SIMV+, PC-APRV, PC-SIMV y PC-PSV. Espontáneos: SPN-CPAP/PS, SPN-CPAP, SPN-CPAP/VS y SPN-PPS", 3], ["V-A/C, P-A/C, V-SIMV, P-SIMV, DuoLevel, CPAP, PSV, VS, APRV, PRVC, PRVC-SIMV, AMV, CPRV, PSV-S/T, nCPAP y VNI", 2]],
       ["Poblaciones atendidas", "UCI adulto, pediátrica y neonatal (NOM-025)", ["Neonatos, pediátricos y adultos desde 0.25 kg", 3], ["Adultos, pediátricos y neonatos", 3], ["Adulto, pediátrico y neonato (módulo neonatal opcional)", 3]],
-      ["Volumen tidal", "Ventilación protectora (ISO 80601-2-12)", ["Neonato 2–50 mL; pediátrico 20–300 mL; adulto 100–2000 mL", 2], ["Neonato 2–100 mL; pediátrico 20–300 mL; adulto 0.1–3.0 L", 3], ["Neonato 2–100 mL; pediátrico 20–300 mL; adulto 100–4000 mL", 3]],
+      ["Volumen tidal", "Ventilación protectora (ISO 80601-2-12)", ["Neonato 2–50 mL; pediátrico 20–300 mL; adulto 100–2000 mL", 2], ["Adulto 0.1–3.0 L; pediátrico 0.02–0.3 L; neonato 0.002–0.1 L", 3], ["Neonato 2–100 mL; pediátrico 20–300 mL; adulto 100–4000 mL", 3]],
       ["Rango de PEEP", "Control de PEEP", ["Off, 1–50 cmH₂O", 2], ["0–50 cmH₂O", 3], ["0–50 cmH₂O", 3]],
       ["Rango de FiO₂", "21–100 %", ["21–100 %", 3], ["21–100 %", 3], ["21–100 %", 3]],
       ["Exactitud de volumen", "ISO 80601-2-12", ["±10 % o ±5 mL; ±1 mL con sensor neonatal proximal", 3], ["±10 % o ±10 mL; neonatos ±(10 % + 0.6 mL)", 2], ["±(10 mL + 10 %) en adultos; ±(2 mL + 10 %) en neonatos", 1]],
-      ["Trigger y fugas", "Sincronía paciente–ventilador y VNI", ["Flujo 0.2–9 L/min o presión; compensación de fugas activable", 2], ["Flujo 0.2–5 L/min; compensación de fugas On/Off", 2], ["Flujo 0.5–20 L/min o presión; compensación automática de fugas hasta 65 L/min", 3]],
+      ["Trigger y fugas", "Sincronía paciente–ventilador y VNI", ["Flujo 0.2–9 L/min o presión; compensación de fugas activable", 2], ["Flujo 0.2–5 L/min; compensación de fugas On/Off", 2], ["Flujo 0.5–20 L/min (adulto/pediátrico) y 0.1–5 L/min (neonato), o presión de −20 a −0.5 cmH₂O; compensación automática de fugas hasta 65 L/min", 3]],
       ["Fuente de gas", "Operar si falla el aire comprimido", ["Aire y O₂ de pared (35–94 psi); compresor opcional; opera con un solo gas", 3], ["Aire y O₂ de pared (39–87 psi); unidad GS500 opcional", 2], ["Aire y O₂ de pared; turbina de respaldo integrada", 3]],
-      ["Autonomía de batería", "≥ 1 h de respaldo", ["Plomo-gel: hasta 85 min (mínimo 30 min)", 1], ["NiMH: 30 min; 240 min con PS500 opcional", 2], ["Litio-ion: 180 min con una batería; 360 min con dos", 3]],
+      ["Autonomía de batería", "≥ 1 h de respaldo", ["Plomo-gel: hasta 85 min (mínimo 30 min)", 1], ["NiMH: 30 min (15 min con GS500); 240 min con PS500 opcional (120 min con GS500)", 2], ["Litio-ion: 180 min con una batería; 360 min con dos", 3]],
       ["Temperatura y humedad", "Operar sin HVAC", ["10–40 °C; 15–95 % HR", 1], ["10–40 °C; 5–95 % HR", 3], ["10–40 °C; 10–95 % HR", 2]]
     ],
-    justificacion: "Mindray SV800 y Dräger Evita V800 empatan con 32 puntos, y ambos tienen registro COFEPRIS vigente y autorización de la FDA. El desempate se hace con los dos criterios críticos de la contingencia: la batería del SV800 da de 180 a 360 min, muy por encima de la hora requerida, mientras que Dräger da 30 min de serie y necesita la unidad opcional PS500; y su turbina integrada sigue ventilando si falla el aire comprimido, mientras que Dräger requiere la unidad GS500. Así, Mindray cumple la contingencia sin compras adicionales. Dräger queda como 2.ª prioridad por su mejor exactitud de volumen y su rango de humedad más amplio. La autorización FDA del SV800 (K220107) cubre adultos y pediátricos de 10 kg o más; si la UCI atendiera neonatos, se seleccionaría Dräger. GE CARESCAPE R860 (28 pts) queda al final por su batería y su menor desempeño en humedad.",
+    justificacion: "Mindray SV800 cuenta con registro sanitario COFEPRIS vigente y autorización de la FDA, y cumple los requisitos de la contingencia sin compras adicionales. Además, ofrece compensación automática de fugas hasta 65 L/min y opera a 10–40 °C y 10–95 % HR. Empata con Dräger con 32 puntos; el desempate se hace con los dos criterios críticos de la contingencia: (1) autonomía de batería: el SV800 trae batería de litio-ion de 180 min (360 min con dos), muy por encima del requisito de ≥ 1 h, mientras que Dräger solo da 30 min de serie y necesita la unidad opcional PS500; (2) respaldo de aire: el SV800 integra una turbina que sigue ventilando si falla el aire comprimido, mientras que Dräger requiere la unidad opcional GS500. Dräger queda como 2.ª prioridad por su mejor exactitud de volumen entregado y su rango de humedad más amplio (5–95 % HR).",
     infraestructura: [
       ["Alimentación eléctrica", "100–240 V, 50/60 Hz (2.7–1.1 A)", "Por verificar", "Conectar a contacto grado hospital del circuito crítico (planta de emergencia)", "Mantenimiento", "NOM-001-SEDE-2012, Art. 517"],
-      ["Autonomía de batería", "≥ 1 h; 180 min con una batería, 360 min con dos", "Cumple", "Adquirir con dos baterías e incluir la prueba de batería en el mantenimiento preventivo", "Ingeniería biomédica", "NOM-016-SSA3-2012"],
+      ["Autonomía de batería", "≥ 1 h; 180 min con una batería, 360 min con dos", "Cumple", "Adquirir con dos baterías (360 min) e incluir la prueba de batería en el mantenimiento preventivo", "Ingeniería biomédica", "NOM-016-SSA3-2012"],
       ["Presión de O₂ y aire", "280–600 kPa (≈ 40–87 psi) en cada toma", "Por verificar", "Medir la presión en las tomas de O₂ y aire de cada cama", "Mantenimiento", "ISO 7396-1:2016"],
       ["Respaldo si falla el aire comprimido", "Turbina integrada (flujo ≥ 210 L/min)", "Cumple", "Ninguna compra; mantener un cilindro de O₂ de respaldo por módulo", "Mantenimiento", "NOM-025-SSA3-2013"],
       ["Red de datos", "Conexión al sistema de información clínica (HL7, BeneLink/eGateway)", "Por verificar", "Confirmar punto de red hacia la central de enfermería", "TI", "NOM-025-SSA3-2013"],
       ["Espacio en cabecera", "≈ 45 kg con carro y turbina; 1395 × 530 × 674 mm", "Por verificar", "Medir el espacio libre junto a la cabecera sin bloquear el acceso al paciente", "Ingeniería biomédica", "NOM-025-SSA3-2013"],
-      ["Turbina y sensores después de la contingencia", "Opera a 10–40 °C y 10–95 % HR; mantenimiento de turbina cada 20 000 h", "Por verificar", "Revisar filtros de entrada de aire de la turbina y calibrar sensores de flujo y O₂", "Ingeniería biomédica", "ASHRAE 170-2025; NOM-045-SSA2-2005"]
+      ["Turbina y sensores después de la contingencia", "Opera a 10–40 °C y 10–95 % HR; mantenimiento de la turbina cada 20 000 h", "Por verificar", "Después de la contingencia: revisar filtros de entrada de aire de la turbina y calibrar sensores de flujo y O₂", "Ingeniería biomédica", "ASHRAE 170-2025; NOM-045-SSA2-2005"]
     ],
     documentos: [
       { titulo: "Guía rápida", publico: "Enfermería y terapia respiratoria", contenido: "Qué hacer en la falla: paso automático a batería (3–6 h) y a la turbina de respaldo, y alarmas de suministro de gas y de batería.", fase: "Fases 2 y 4", archivo: "" },
@@ -610,12 +610,12 @@ const ETAPA3 = {
       ["Resolución mínima", "Dosis muy pequeñas; uso neonatal", ["0.01 mL/h", 3], ["0.1 mL/h (0.01 si la biblioteca limita el peso a 20 kg)", 2], ["0.01 mL/h", 3]],
       ["Jeringas compatibles", "Adulto, pediatría y neonatos", ["2/3 a 50/60 mL; B. Braun, BD, Terumo y Monoject", 3], ["5 a 50/60 mL; hasta 100 tipos", 2], ["2/3 a 50/60 mL con reconocimiento automático", 3]],
       ["Umbral de oclusión", "Detección de oclusión (IEC 60601-2-24)", ["9 niveles, 75–900 mmHg", 2], ["Variable o 3 niveles, 50–900 mmHg", 2], ["50–1125 mmHg en pasos de 1 mmHg", 3]],
-      ["Alarma de oclusión a 1 mL/h", "Seguridad en microflujos", ["≈ 9 min (nivel bajo) a ≈ 47 min (alto)", 2], ["< 30 min (bajo) a < 3 h (alto), jeringa de 50 mL", 1], ["< 9.5 min (bajo) a < 2 h 44 min (alto), jeringa de 50 mL", 3]],
+      ["Alarma de oclusión a 1 mL/h", "Seguridad en microflujos", ["A 1 mL/h: ≈ 9 min (P1, ~225 mmHg) a ≈ 47 min (P9, ~900 mmHg)", 2], ["Jeringa de 50 mL: < 30 min (50 mmHg) a < 3 h (900 mmHg); de 20 mL: < 20 min a < 75 min", 1], ["Jeringa de 50 mL: < 9 min 28 s (bajo) a < 2 h 44 min (alto); de 20 mL: < 3 min 55 s a < 52 min", 3]],
       ["Reducción de errores (DERS)", "Biblioteca con límites duros y blandos", ["10 000 fármacos y 32 perfiles", 3], ["19 perfiles con Vigilant Drug'Lib", 2], ["≥ 5000 fármacos; requiere licencia", 2]],
       ["Autonomía de batería", "Continuidad ante falla eléctrica y traslados", ["≈ 11 h a 25 mL/h con WiFi; recarga ≈ 4 h", 3], ["> 9 h a 5 mL/h con WiFi; > 13 h sin WiFi", 2], ["≥ 5.5 h a 25 mL/h; recarga ≤ 5 h", 1]],
       ["Temperatura y humedad", "Precisión con aumento de temperatura", ["5–40 °C (humedad por confirmar)", 2], ["5–40 °C; 20–90 % HR", 2], ["5–40 °C; 15–95 % HR; IP44", 3]]
     ],
-    justificacion: "B. Braun Perfusor Space plus (27 pts) y Mindray BeneFusion (26 pts) obtienen más puntos, pero ninguno tiene registro sanitario COFEPRIS vigente, requisito obligatorio en México, y Mindray tampoco tiene autorización de la FDA; por eso quedan descartados. Fresenius Agilia (23 pts) es la única con registro COFEPRIS y autorización FDA, y cumple los criterios críticos de la contingencia: más de 9 h de batería con WiFi activo (más de 13 h sin WiFi), operación a 5–40 °C y 20–90 % HR, y biblioteca Vigilant Drug'Lib con límites por fármaco. Como limitación, su alarma de oclusión a flujo bajo es la más lenta, por lo que en infusiones críticas se usarán jeringas de 20 mL y el umbral más bajo (< 20 min). B. Braun quedaría como alternativa si se confirma su registro con el distribuidor.",
+    justificacion: "Fresenius Kabi Agilia SP MC WiFi cuenta con registro sanitario COFEPRIS vigente y autorización de la FDA. Además, cumple los criterios críticos de la contingencia: batería de más de 9 h a 5 mL/h con WiFi activo (más de 13 h sin WiFi), operación a 5–40 °C y 20–90 % HR, y biblioteca de fármacos Vigilant Drug'Lib con límites duros y blandos por fármaco para reducir errores de dosificación. Como limitación, su alarma de oclusión a flujo bajo es la más lenta (< 30 min a 1 mL/h con jeringa de 50 mL y umbral bajo), por lo que para infusiones críticas se usarán jeringas de 20 mL y el umbral de oclusión más bajo (< 20 min). Aunque B. Braun Perfusor Space plus (27 pts) y Mindray BeneFusion (26 pts) obtienen más puntos, ninguno cuenta con registro sanitario COFEPRIS vigente, requisito obligatorio para su uso en México.",
     infraestructura: [
       ["Alimentación eléctrica", "100–240 V, 50/60 Hz; 2–4 bombas por cama", "Por verificar", "Rack de bombas por cama conectado a un contacto propio del circuito crítico, sin extensiones", "Mantenimiento", "NOM-001-SEDE-2012, Art. 517"],
       ["Autonomía de batería", "> 9 h a 5 mL/h con WiFi; > 13 h sin WiFi; recarga < 6 h", "Cumple", "Incluir la prueba de batería en el mantenimiento preventivo", "Ingeniería biomédica", "IEC 60601-2-24:2012"],
@@ -635,7 +635,7 @@ const ETAPA3 = {
     modelo: "GE HealthCare CARESCAPE Canvas",
     resumen: "Mantiene el monitoreo con su batería (≈ 1.5 h) y ofrece la mejor precisión en ST y QT.",
     marcas: ["GE HealthCare CARESCAPE Canvas", "Spacelabs Xprezzon 91393", "Philips IntelliVue MX800"],
-    totales: [29, 29, 31],   // suma de los puntos de cada criterio (el documento decía 27, 26 y 28)
+    totales: [29, 29, 31],   // suma de los puntos de cada criterio. OJO: el PDF dice 27, 26 y 28 (error de suma)
     seleccion: 0, segunda: 2, descartadas: [1],
     criterios: [
       ["Registro sanitario COFEPRIS", "Obligatorio para uso en México", ["Vigente", 3], ["No tiene", 1], ["Vigente", 3]],
@@ -651,7 +651,7 @@ const ETAPA3 = {
       ["Batería de respaldo", "Batería de respaldo", ["≈ 1.5 h; carga ≈ 2.5 h", 3], ["Solo para guardar datos; requiere red eléctrica", 1], ["Sin batería principal; requiere red y UPS", 1]],
       ["Temperatura y humedad", "Operar sin HVAC", ["10–40 °C; 15–90 % HR", 2], ["10–40 °C; hasta 95 % HR", 3], ["0–40 °C; 15–95 % HR", 3]]
     ],
-    justificacion: "GE y Philips tienen registro COFEPRIS vigente y autorización de la FDA; Spacelabs Xprezzon (29 pts) queda descartado por no tener registro. Philips obtiene 31 puntos y GE 29, pero esa diferencia se invierte con el criterio más crítico de la contingencia, la falla eléctrica: GE mantiene el monitoreo con su batería (≈ 1.5 h), mientras que el MX800 no tiene batería principal y depende de la red y de la UPS del hospital, por lo que un corte dejaría al paciente crítico sin monitoreo en cabecera. GE ofrece además la mejor precisión en ST y QT, y micro-módulos compatibles con el Patient Data Module para traslados. Philips queda como 2.ª prioridad por sus alarmas por prioridad conforme a IEC 60601-1-8.",
+    justificacion: "GE HealthCare CARESCAPE Canvas cuenta con registro sanitario COFEPRIS vigente y autorización de la FDA. Spacelabs Xprezzon queda descartado por no tener registro. GE ofrece la mejor precisión en el análisis de ST y QT, modularidad con micro-módulos compatibles con el Patient Data Module para traslados, y opera a 10–40 °C. GE quedó por debajo de Philips en puntaje, por lo que se evaluó el criterio más importante de la contingencia: la falla eléctrica. El MX800 no tiene batería interna principal y depende por completo de la red eléctrica y de la UPS del hospital, por lo que un corte dejaría al paciente crítico sin monitoreo en cabecera. GE mantiene el monitoreo de forma autónoma con su batería (≈ 1.5 h). Philips queda como 2.ª prioridad.",
     infraestructura: [
       ["Alimentación eléctrica", "Corriente AC; batería interna ≈ 1.5 h", "Por verificar", "Conectar a contacto del circuito crítico", "Mantenimiento", "NOM-001-SEDE-2012, Art. 517"],
       ["Respaldo de la central de monitoreo", "Central y switches de red sin cortes durante el apagón", "Falta", "Comprar UPS para la central de monitoreo y los switches de red", "Dirección / TI", "NOM-001-SEDE-2012; IEC 60601-1-8"],
@@ -687,14 +687,14 @@ const ETAPA3 = {
       ["Respaldo radiotransparente", "Rayos X sin mover al paciente", ["No de serie", 1], ["Plataforma de 45 × 58.5 cm y espacio para arco en C", 3], ["Plataforma y portachasis", 3]],
       ["Batería de respaldo", "Movimiento durante la falla eléctrica", ["2 baterías de plomo-ácido; autonomía no publicada", 2], ["Batería de respaldo completa", 2], ["Batería de respaldo", 2]]
     ],
-    justificacion: "Progressa y Linet tienen registro COFEPRIS vigente y autorización de la FDA; Stryker ProCuity ZM (25 pts) queda descartada por no tener registro. Progressa obtiene el mayor puntaje (33 contra 30) por su carga segura de 295 kg, respaldo de hasta 77°, Trendelenburg 13°/18°, posición de silla completa, RCP manos libres y superficie Advanced Microclimate, que retira calor y humedad de la piel del paciente, especialmente útil cuando la UCI pierde el HVAC. Tiene además plataforma radiotransparente y batería de respaldo para seguir operando durante la falla eléctrica. Linet Multicare queda como 2.ª prioridad por su inclinación lateral de 30° y su botón de RCP.",
+    justificacion: "Baxter (Hillrom) Progressa cuenta con registro sanitario COFEPRIS vigente y autorización de la FDA, y obtiene el mayor puntaje por su mayor carga segura de trabajo (295 kg), respaldo de 0–67° (77° con Chair Egress), Trendelenburg 13°/18°, posición de silla completa para movilización temprana, liberación de RCP manos libres y superficie de redistribución de presión con tecnología Advanced Microclimate, que retira calor y humedad de la piel del paciente, especialmente útil cuando la UCI pierde el HVAC. Además, cuenta con plataforma radiotransparente con funda para chasis y espacio para arco en C, y batería de respaldo para seguir operando durante la falla eléctrica. Stryker ProCuity ZM queda descartada por no tener registro COFEPRIS; Linet Multicare queda como 2.ª prioridad.",
     infraestructura: [
       ["Alimentación eléctrica", "100/240 V; 6/12 A; 50/60 Hz; batería de respaldo", "Por verificar", "Contacto grado hospital de la red de emergencia en cada cubículo", "Mantenimiento", "NOM-001-SEDE-2012, Art. 517; IEC 80601-2-52"],
-      ["Espacio y rutas de traslado", "223.5 cm de largo (ancho por confirmar); transporte motorizado IntelliDrive", "Por verificar", "Medir cubículo, ancho de puertas y elevadores", "Ingeniería biomédica", "NOM-016-SSA3-2012"],
-      ["Carga del piso", "295 kg de carga segura más el peso de la cama", "Por verificar", "Confirmar la capacidad de carga del piso de la UCI", "Mantenimiento", "NOM-016-SSA3-2012"],
-      ["Comunicación", "Llamado de enfermería, estado de la cama y alarma de salida en tiempo real", "Por verificar", "Conectar la cama al sistema de llamado de enfermería y a la red del hospital", "Mantenimiento / TI", "NOM-025-SSA3-2013"],
-      ["Rayos X en cama", "Plataforma de 45 × 58.5 cm con funda para chasis; espacio para arco en C", "Cumple", "Confirmar que el equipo de rayos X portátil y los chasis sean compatibles", "Imagenología", "NOM-016-SSA3-2012"],
-      ["Limpieza y microclima", "Protección IPX4; superficie Advanced Microclimate", "Cumple", "Incluir la cama en el procedimiento de limpieza; aprovechar el microclima durante la falla", "Control de infecciones", "NOM-045-SSA2-2005"]
+      ["Espacio y rutas de traslado", "223.5 cm de largo (ver ficha técnica); transporte motorizado IntelliDrive", "Por verificar", "Medir cubículo, ancho de puertas y elevadores", "Ingeniería biomédica", "NOM-016-SSA3-2012"],
+      ["Carga del piso", "Carga segura de trabajo de 295 kg + peso de la cama (ver ficha técnica)", "Por verificar", "Confirmar la capacidad de carga del piso de la UCI", "Mantenimiento", "NOM-016-SSA3-2012"],
+      ["Comunicación", "Llamado de enfermería, estado de la cama y alarma de salida en tiempo real; integración con el expediente electrónico", "Por verificar", "Conectar la cama al sistema de llamado de enfermería y a la red del hospital", "Mantenimiento / TI", "NOM-025-SSA3-2013"],
+      ["Rayos X en cama", "Plataforma radiotransparente de 45 × 58.5 cm con funda para chasis; espacio para arco en C de 17.8–38.1 cm", "Cumple", "Confirmar que el equipo de rayos X portátil y los chasis del hospital sean compatibles con la funda de la cama", "Imagenología (Radiología)", "NOM-016-SSA3-2012"],
+      ["Limpieza y microclima", "Protección IPX4; superficie Advanced Microclimate que retira calor y humedad de la piel", "Cumple", "Incluir la cama en el procedimiento de limpieza; aprovechar el microclima durante la falla", "Control de infecciones", "NOM-045-SSA2-2005"]
     ],
     documentos: [
       { titulo: "Guía rápida", publico: "Enfermería", contenido: "RCP manos libres, posición de silla (Chair Egress), rotación lateral, alarmas de salida de cama y batería.", fase: "Fases 2 y 3", archivo: "" },
