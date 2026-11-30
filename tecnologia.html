@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130200000" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130200000">
+  <link rel="icon" href="img/logo.svg?v=20261130220000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130220000">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130200000" alt="">
+        <img src="img/logo.svg?v=20261130220000" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -100,7 +100,7 @@
           <div class="selection" id="eq-seleccion"></div>
           <div class="table-scroll"><table class="eval" id="eq-eval"></table></div>
           <h3>Justificación técnica</h3>
-          <p id="eq-justificacion"></p>
+          <div id="eq-justificacion"></div>
         </section>
 
         <!-- CONTINGENCIA -->
@@ -139,17 +139,8 @@
         <!-- NORMATIVA -->
         <section class="section" id="normativa">
           <h2 data-etapas="Etapa 2">Normativa</h2>
-          <!-- Dos columnas fijas: nacional a la izquierda, internacional a la derecha -->
-          <div class="norms-split">
-            <div class="norms-col">
-              <h3>Nacional</h3>
-              <div class="norms norms--stack" id="eq-nacional"></div>
-            </div>
-            <div class="norms-col">
-              <h3>Internacional</h3>
-              <div class="norms norms--stack" id="eq-internacional"></div>
-            </div>
-          </div>
+          <p class="intro">Normas mexicanas e internacionales que aplican a este equipo.</p>
+          <div class="norms" id="eq-normas"></div>
         </section>
       </main>
 
@@ -159,8 +150,8 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130200000"></script>
-<script src="js/app.js?v=20261130200000"></script>
+<script src="js/datos.js?v=20261130220000"></script>
+<script src="js/app.js?v=20261130220000"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";
@@ -177,7 +168,7 @@
     $("manuales-titulo").dataset.etapas = "Etapa 3";
   }
 
-  if (iniciarPagina({ equipo: id })) {
+  if (iniciarPagina({ equipo: id, vista: Sesion.perfil() })) {
     document.title = eq.nombre + " · Tecnología UCI";
     $("eq-tipo").textContent = "Tecnología · " + eq.tipo;
     $("eq-titulo").textContent = eq.titulo;
@@ -231,7 +222,7 @@
           return `<td${clase(i)}><b>${total} pts</b></td>`;
         }).join("")}</tr></tfoot>`;
 
-      $("eq-justificacion").textContent = e3.justificacion;
+      textoOPendiente($("eq-justificacion"), e3.justificacion, "");
     }
 
     /* ---------- Contingencia (Etapas 2 y 3) ---------- */
@@ -244,7 +235,7 @@
       $("eq-infra3").hidden = false;
       const estado = s => `<span class="state state--${s === "Cumple" ? "ok" : s === "Falta" ? "no" : "check"}">${s}</span>`;
       $("eq-infra3-tabla").innerHTML = `
-        <thead><tr><th scope="col">Qué revisar</th><th scope="col">Valor requerido</th><th scope="col">Estado</th><th scope="col">Acción o compra</th><th scope="col">Responsable</th><th scope="col">Norma</th></tr></thead>
+        <thead><tr><th scope="col">Qué revisar</th><th scope="col">Valor requerido</th><th scope="col">Estado</th><th scope="col">Acción o compra</th><th scope="col">A quién se le pide</th><th scope="col">Norma</th></tr></thead>
         <tbody>${e3.infraestructura.map(([que, valor, est, accion, quien, norma]) =>
           `<tr><th scope="row">${que}</th><td>${valor}</td><td>${estado(est)}</td><td>${accion}</td><td>${quien}</td><td class="muted">${norma}</td></tr>`).join("")}
         </tbody>`;
@@ -284,8 +275,8 @@
         <div class="norm__head"><b>${c}</b><span class="pill${intl ? " pill--intl" : ""}">${intl ? "Internacional" : "Nacional"}</span></div>
         <p>${NORMAS[c] || ""}</p>
       </div>`).join("");
-    $("eq-nacional").innerHTML = normas(eq.normas.nacional, false);
-    $("eq-internacional").innerHTML = normas(eq.normas.internacional, true);
+    // Una sola cuadrícula de 3 columnas: primero las nacionales, luego las internacionales
+    $("eq-normas").innerHTML = normas(eq.normas.nacional, false) + normas(eq.normas.internacional, true);
   }
 </script>
 </body>

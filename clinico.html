@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal clínico · Falla del HVAC en la UCI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.svg?v=20261130220000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130220000">
+</head>
+<body data-vista="clinico">
+<div class="app">
+
+  <!-- MENÚ IZQUIERDO -->
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a class="sidebar__brand" href="clinico.html">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="img/logo.svg?v=20261130220000" alt="">
+      </div>
+      <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
+    </a>
+    <nav class="sidebar__nav"><div class="sidebar__label">Seguimiento</div>
+    <ol class="steps" id="tree"></ol></nav>
+
+    <div class="sidebar__foot">
+      <a href="index.html">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Volver
+      </a>
+      <button type="button" class="logout" data-logout>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" type="button" aria-label="Abrir menú">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar__session">
+        <span>Centro médico: <b id="s-centro"></b></span>
+      </div>
+      <button type="button" class="badge badge--alert" id="estado-contingencia" aria-pressed="true" title="Cambiar estado de la contingencia">Contingencia activa</button>
+    </header>
+
+    <div class="hero">
+      <div class="hero__inner">
+        <div class="eyebrow">Personal clínico · Falla en el sistema HVAC</div>
+        <h1>Qué hacer durante la falla</h1>
+        <div class="hero__meta">
+          <span class="hero__chip">Médicos, enfermería y staff</span>
+          <span class="hero__chip">Cuidados intensivos</span>
+          <span class="hero__chip">Causa: falla eléctrica</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS DE SECCIÓN (fijas al hacer scroll) -->
+    <nav class="tabs" aria-label="Secciones de la página">
+      <div class="tabs__inner">
+        <a href="#activacion">Cuándo actuar</a>
+        <a href="#roles">Qué me toca</a>
+        <a href="#equipos">Mis equipos</a>
+        <a href="#guias">Guías</a>
+      </div>
+    </nav>
+
+    <div class="content-wrap">
+      <main>
+
+        <!-- ============ CUÁNDO ACTUAR ============ -->
+        <section class="section" id="activacion">
+          <h2>Cuándo actuar</h2>
+          <p class="lead">Si el sistema HVAC (aire acondicionado y ventilación) de la UCI deja de funcionar por una falla eléctrica, los equipos siguen con su batería y la planta de emergencia, pero el aire no. Esta guía resume lo que necesitas saber; la decisión de activar el protocolo la toma el jefe de la UCI.</p>
+
+          <h3>Rango seguro de la UCI (NOM-025)</h3>
+          <div class="stats">
+            <div class="stat"><span class="stat__value">24–28 °C</span><span class="stat__label">Temperatura del área</span></div>
+            <div class="stat"><span class="stat__value">30–60 %</span><span class="stat__label">Humedad relativa</span></div>
+            <div class="stat stat--accent"><span class="stat__value">Fuera de rango</span><span class="stat__label">Se evalúa trasladar a los pacientes</span></div>
+          </div>
+
+          <div class="callout">
+            <span class="callout__label">Avisa al jefe de la UCI y a mantenimiento si</span>
+            <ul class="list">
+              <li>Suena la alarma del sistema del edificio o notas que el aire dejó de funcionar.</li>
+              <li>El termómetro marca más de 28 °C o la humedad sale del 30–60 %.</li>
+              <li>Ves condensación en los circuitos del ventilador.</li>
+            </ul>
+          </div>
+
+          <h3>Niveles de activación</h3>
+          <div class="levels">
+            <div class="level">
+              <span class="level__num">Nivel 1</span>
+              <strong>Se activa el protocolo</strong>
+              <p>Mantenimiento confirma la falla y el jefe de la UCI activa el protocolo. Si el área sigue entre 24 y 28 °C y entre 30 y 60 % de humedad, los pacientes se quedan en la UCI.</p>
+            </div>
+            <div class="level">
+              <span class="level__num">Nivel 2</span>
+              <strong>Se revisa el área receptora</strong>
+              <p>Si el área sale de rango, se revisa que el área receptora tenga contactos, gases, espacio y condiciones de la NOM-025. Si no cumple, nadie se traslada.</p>
+            </div>
+            <div class="level">
+              <span class="level__num">Nivel 3</span>
+              <strong>Traslado por prioridad</strong>
+              <p>El intensivista evalúa a cada paciente. Los aptos se trasladan con sus equipos en batería y monitoreo continuo; los que no, se quedan con medidas locales y se reevalúan.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ QUÉ ME TOCA ============ -->
+        <section class="section" id="roles">
+          <h2>Qué me toca</h2>
+          <p class="intro">Cada paso del protocolo tiene un responsable. Busca tu función.</p>
+          <div class="roles">
+            <article class="role">
+              <h4>Jefe de la UCI</h4>
+              <ul class="checks">
+                <li>Activa el protocolo cuando mantenimiento confirma la falla.</li>
+                <li>Decide si se suspende el uso de algún espacio según el riesgo de los pacientes.</li>
+                <li>Organiza el retorno de los pacientes cuando el área vuelve a ser segura.</li>
+                <li>Cierra el evento con un informe y su registro en la bitácora.</li>
+              </ul>
+            </article>
+            <article class="role">
+              <h4>Médico intensivista</h4>
+              <ul class="checks">
+                <li>Evalúa a cada paciente antes del traslado (NOM-025, 5.5.1.2).</li>
+                <li>Si un paciente no está estable con soporte portátil, se queda en la UCI con medidas locales y se reevalúa.</li>
+                <li>Decide si mantiene, ajusta o traslada al paciente ventilado según la temperatura y la humedad.</li>
+                <li>Con farmacia, revisa los límites de vasoactivos, sedantes e inotrópicos en la biblioteca de la bomba.</li>
+              </ul>
+            </article>
+            <article class="role">
+              <h4>Enfermería</h4>
+              <ul class="checks">
+                <li>Registra la temperatura y la humedad del área durante toda la contingencia.</li>
+                <li>Antes del traslado, revisa que los equipos funcionen y tengan batería y accesorios.</li>
+                <li>Mantiene el monitoreo continuo durante el traslado.</li>
+                <li>Responde a las alarmas según su prioridad.</li>
+              </ul>
+            </article>
+            <article class="role">
+              <h4>Terapia respiratoria</h4>
+              <ul class="checks">
+                <li>Prepara el soporte ventilatorio para el traslado.</li>
+                <li>Confirma que el ventilador lleve sus dos baterías cargadas y un cilindro de O₂.</li>
+                <li>Vigila las alarmas de suministro de gas y de batería del ventilador.</li>
+              </ul>
+            </article>
+            <article class="role">
+              <h4>Camilleros</h4>
+              <ul class="checks">
+                <li>Trasladan la cama con el transporte motorizado IntelliDrive, revisando frenos y batería.</li>
+                <li>Siguen la ruta revisada (puertas y elevadores) hasta el área receptora.</li>
+              </ul>
+            </article>
+            <article class="role">
+              <h4>Limpieza y control de infecciones</h4>
+              <ul class="checks">
+                <li>Desinfectan el área receptora, las camas y los equipos antes de recibir pacientes (NOM-045).</li>
+                <li>Limpian y desinfectan la UCI antes de que regresen los pacientes.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout callout--alert">
+            <span class="callout__label">Llama a ingeniería biomédica si</span>
+            <ul class="list">
+              <li>Un equipo no cambia a batería cuando falta la luz.</li>
+              <li>Suena una alarma de batería baja o de suministro de gas.</li>
+              <li>La bomba marca oclusión y no se resuelve.</li>
+              <li>Un equipo falla durante el traslado.</li>
+            </ul>
+            <p class="callout__note">Al terminar la contingencia, ningún equipo regresa al servicio hasta que ingeniería biomédica lo revise con el formato de inspección.</p>
+          </div>
+        </section>
+
+        <!-- ============ MIS EQUIPOS ============ -->
+        <section class="section" id="equipos">
+          <h2>Mis equipos durante la falla</h2>
+          <p class="intro">Lo esencial de los cuatro equipos seleccionados para la contingencia.</p>
+          <div class="gear-grid">
+            <article class="gear">
+              <span class="gear__type">Ventilador</span>
+              <strong class="gear__name">Mindray SV800</strong>
+              <div class="gear__battery"><span>Batería</span><b>3 a 6 h</b><small>180 min con una batería, 360 min con dos</small></div>
+              <ul class="checks">
+                <li>Si falta la luz, cambia solo a batería.</li>
+                <li>Si falla el aire comprimido, sigue ventilando con su turbina integrada.</li>
+                <li>Atiende las alarmas de suministro de gas y de batería.</li>
+                <li>Antes del traslado: dos baterías cargadas, cilindro de O₂ y accesorios.</li>
+              </ul>
+            </article>
+            <article class="gear">
+              <span class="gear__type">Bomba de jeringa</span>
+              <strong class="gear__name">Fresenius Kabi Agilia SP MC WiFi</strong>
+              <div class="gear__battery"><span>Batería</span><b>Más de 9 h</b><small>A 5 mL/h con WiFi activo; más de 13 h sin WiFi</small></div>
+              <ul class="checks">
+                <li>En infusiones críticas usa jeringa de 20 mL y el umbral de oclusión más bajo: a flujo bajo su alarma de oclusión es lenta.</li>
+                <li>La biblioteca de fármacos tiene límites para vasoactivos, sedantes e inotrópicos.</li>
+                <li>Revisa alarmas, batería y conexión WiFi de las bombas en uso.</li>
+              </ul>
+            </article>
+            <article class="gear">
+              <span class="gear__type">Monitor</span>
+              <strong class="gear__name">GE HealthCare CARESCAPE Canvas</strong>
+              <div class="gear__battery"><span>Batería</span><b>≈ 1.5 h</b><small>Mantiene el monitoreo en cabecera durante el corte</small></div>
+              <ul class="checks">
+                <li>Para trasladar, usa el Patient Data Module: el monitoreo sigue en el camino.</li>
+                <li>Las alarmas se muestran por prioridad y se ven a 360°.</li>
+                <li>Avisa si se pierde la conexión con la central de enfermería.</li>
+              </ul>
+            </article>
+            <article class="gear">
+              <span class="gear__type">Cama eléctrica</span>
+              <strong class="gear__name">Baxter (Hillrom) Progressa</strong>
+              <div class="gear__battery"><span>Batería</span><b>De respaldo</b><small>Sigue moviéndose durante la falla eléctrica</small></div>
+              <ul class="checks">
+                <li>Liberación de RCP manos libres para responder rápido a un paro.</li>
+                <li>Transporte motorizado IntelliDrive para el traslado.</li>
+                <li>Su superficie Advanced Microclimate retira calor y humedad de la piel, útil sin HVAC.</li>
+                <li>Alarmas de salida de cama y de batería.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ GUÍAS ============ -->
+        <section class="section" id="guias">
+          <h2>Guías para personal clínico</h2>
+          <p class="intro">Documentos pensados para médicos, enfermería y staff. Los manuales técnicos están en la versión de ingeniería biomédica.</p>
+          <div class="doclist" id="guias-lista"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-foot">© <span id="anio"></span> Gestión Clínica · Seguimiento de contingencias</footer>
+  </div>
+</div>
+
+<script src="js/datos.js?v=20261130220000"></script>
+<script src="js/app.js?v=20261130220000"></script>
+<script>
+  if (iniciarPagina({ vista: "clinico" })) {
+    Sesion.cambiarPerfil("clinico");
+
+    // Guías de las 4 tecnologías cuyo público es personal clínico (no solo ingeniería)
+    const esClinico = d => /enfermer|médic|medic|intensiv|camiller|farmacia|limpieza|terapia|responsables/i
+      .test(d.publico.replace(/ingenier[ií]a (biom[eé]dica|hospitalaria)/gi, ""));
+    const docIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
+    const dlIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+    document.getElementById("guias-lista").innerHTML = SELECCIONADAS.flatMap(id =>
+      ETAPA3[id].documentos.filter(esClinico).map(d => `
+        <article class="doc">
+          <div class="doc__icon">${docIcon}</div>
+          <div class="doc__body">
+            <strong>${d.titulo} · ${EQUIPOS[id].nombre}</strong>
+            <span class="doc__meta">${d.publico}${d.fase ? " · " + d.fase : ""}</span>
+            ${d.contenido ? `<p>${d.contenido}</p>` : ""}
+            ${d.archivo
+              ? `<a class="doc__btn" href="${d.archivo}" download>${dlIcon} Descargar</a>`
+              : `<span class="doc__btn is-disabled" aria-disabled="true">Disponible próximamente</span>`}
+          </div>
+        </article>`)
+    ).join("");
+  }
+</script>
+</body>
+</html>

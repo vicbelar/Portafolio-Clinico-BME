@@ -126,6 +126,24 @@ a { color: inherit; }
   box-shadow: 0 0 0 4px rgba(60, 120, 200, .15);
 }
 
+/* Elección de perfil en el inicio */
+.profile-pick { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.profile-pick legend { font-weight: 500; font-size: .92rem; margin-bottom: 6px; padding: 0; }
+.profile-opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: #f7f9fb;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.field .profile-opt { display: flex; margin-bottom: 0; }   /* gana sobre .field label */
+.profile-opt:hover { border-color: var(--accent-light); }
+.profile-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.field .profile-opt input { width: auto; flex-shrink: 0; margin: 4px 0 0; padding: 0; accent-color: var(--accent); box-shadow: none; }
+.profile-opt b { display: block; font-weight: 600; font-size: .95rem; }
+.profile-opt small { display: block; color: var(--text-muted); font-size: .84rem; line-height: 1.4; }
+
 .form-error { color: var(--alert-600); font-size: .9rem; margin: -6px 0 0; min-height: 1.2em; }
 
 .btn {
@@ -591,7 +609,9 @@ a.tile small { color: var(--accent); font-weight: 500; }
 .docs em { display: block; margin-top: 4px; font-style: normal; color: var(--text-muted); font-size: .84rem; }
 
 /* Normas */
-.norms { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.norms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }   /* 3 columnas en todo el sitio */
+@media (max-width: 1000px) { .norms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .norms { grid-template-columns: 1fr; } }
 .norm {
   padding: 16px 18px;
   border: 1px solid var(--border);
@@ -608,14 +628,6 @@ a.tile small { color: var(--accent); font-weight: 500; }
 }
 .pill--intl { background: var(--slate-100); color: var(--navy-700); }
 
-/* Normativa de cada tecnología: nacional e internacional en dos columnas alineadas */
-.norms-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
-.norms-col > h3 { margin-top: 4px !important; }
-.norms--stack { grid-template-columns: 1fr; }
-@media (max-width: 760px) {
-  .norms-split { grid-template-columns: 1fr; }
-  .norms-col + .norms-col > h3 { margin-top: 28px !important; }
-}
 
 /* Referencias (APA 7) */
 .refs-note { margin: -6px 0 14px !important; font-size: .84rem !important; }
@@ -742,7 +754,7 @@ a.tile small { color: var(--accent); font-weight: 500; }
 .pts--2 { background: var(--slate-100); color: var(--navy-700); }
 .pts--1 { background: var(--alert-100); color: var(--alert-600); }
 .infra td { color: var(--text); }
-.state { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.state { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: .74rem; font-weight: 600; line-height: 1.35; }
 .state--ok { background: #dcefe3; color: #2f7a4f; }
 .state--check { background: #fdf2d8; color: #8a5a00; }
 .state--no { background: var(--alert-100); color: var(--alert-600); }
@@ -904,6 +916,64 @@ a.tile small { color: var(--accent); font-weight: 500; }
   .section { padding: 32px 0 40px; }
   .site-foot { padding: 16px; }
 }
+
+/* ---------------- VERSIONES (ingeniería / personal clínico) ---------------- */
+
+.view-switch {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  margin-bottom: 18px; padding: 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+.view-switch__label { font-size: .8rem; color: #c8d3ea; padding: 0 6px 0 8px; }
+.view-switch a {
+  padding: 6px 12px; border-radius: 5px;
+  font-size: .86rem; font-weight: 600;
+  color: #e6ecf8; text-decoration: none;
+}
+.view-switch a:hover { background: rgba(255, 255, 255, .1); }
+.view-switch a.is-active { background: #fff; color: var(--navy-800); }
+.view-switch a:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+
+/* Lista con palomitas */
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { position: relative; padding-left: 26px; font-size: .93rem; line-height: 1.5; }
+.checks li::before {
+  content: ""; position: absolute; left: 2px; top: .3em;
+  width: 15px; height: 15px; border-radius: 4px;
+  border: 2px solid var(--accent);
+}
+
+/* Responsables por función */
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.role { padding: 18px 20px; border: 1px solid var(--border); border-top: 4px solid var(--navy-800); border-radius: var(--radius); }
+.role h4 { margin-bottom: 12px !important; }
+
+/* Recuadros con lista */
+.callout .list { margin-top: 4px; }
+.callout .list li { font-size: .97rem; color: var(--navy-900); }
+.callout__note { font-size: .92rem !important; font-weight: 400 !important; color: var(--text) !important; margin-top: 12px !important; }
+.callout--alert { background: var(--alert-100); border-left-color: var(--alert-600); margin-top: 24px; }
+.callout--alert .callout__label { color: var(--alert-600); }
+.callout--alert .list li::marker { color: var(--alert-600); }
+
+/* Equipos para personal clínico */
+.gear-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gear { padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; gap: 4px; }
+.gear__type { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.gear__name { font-size: 1.1rem; color: var(--navy-900); }
+.gear__battery {
+  display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px;
+  margin: 12px 0 14px; padding: 12px 14px;
+  background: var(--navy-800); color: #fff; border-radius: var(--radius);
+}
+.gear__battery span { font-size: .78rem; color: var(--accent-light); grid-row: span 2; align-self: center; }
+.gear__battery b { font-size: 1.35rem; line-height: 1.2; }
+.gear__battery small { font-size: .82rem; color: #dfe6f3; }
+
+@media (max-width: 1000px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .roles, .gear-grid { grid-template-columns: 1fr; } }
 
 /* Sin animación de scroll para quien la desactiva en su sistema */
 @media (prefers-reduced-motion: reduce) {

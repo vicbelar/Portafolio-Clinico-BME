@@ -27,8 +27,9 @@ El caso está inspirado en el Hospital Metropolitano de Monterrey.
 
 ## Páginas
 
-- `index.html`: pantalla de inicio (se escribe el centro médico y un usuario; no se guarda nada en ningún servidor).
-- `contingencia.html`: página principal con Contexto, Tecnologías, Protocolo y Normativa.
+- `index.html`: pantalla de inicio. Se escribe el centro médico y un usuario, y se elige el perfil (ingeniería biomédica o personal clínico). No se guarda nada en ningún servidor.
+- `contingencia.html`: versión de ingeniería biomédica con Contexto, Tecnologías, Protocolo y Normativa.
+- `clinico.html`: versión corta para médicos, enfermería y staff (cuándo actuar, qué le toca a cada función, equipos durante la falla y guías).
 - `tecnologia.html?equipo=...`: ficha de cada tecnología (funcionamiento, evaluación, contingencia, manuales y normativa).
 
 ## Estructura del repositorio
@@ -36,6 +37,7 @@ El caso está inspirado en el Hospital Metropolitano de Monterrey.
 ```
 ├── index.html
 ├── contingencia.html
+├── clinico.html
 ├── tecnologia.html
 ├── css/
 │   └── styles.css          Estilos de todo el sitio

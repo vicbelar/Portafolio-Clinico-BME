@@ -10,6 +10,15 @@ const Sesion = {
   guardar(datos) {
     try { sessionStorage.setItem(this.KEY, JSON.stringify(datos)); } catch (e) { /* sin almacenamiento */ }
   },
+  /* Perfil: "biomedica" (versión completa) o "clinico" (médicos, enfermería y staff) */
+  perfil() {
+    const s = this.leer();
+    return s && s.perfil === "clinico" ? "clinico" : "biomedica";
+  },
+  cambiarPerfil(perfil) {
+    const s = this.leer();
+    if (s) this.guardar({ ...s, perfil });
+  },
   cerrar() {
     try { sessionStorage.removeItem(this.KEY); } catch (e) { /* sin almacenamiento */ }
     window.location.href = "index.html";
@@ -18,17 +27,18 @@ const Sesion = {
 
 /* Seguimiento (línea de pasos) del menú izquierdo.
    La lista de equipos solo aparece cuando ya se eligió una tecnología. */
-function renderArbol(equipoActual) {
+function renderArbol(equipoActual, vista = "biomedica") {
   const cont = document.getElementById("tree");
   if (!cont) return;
+  const inicio = vista === "clinico" ? "clinico.html" : "contingencia.html";
 
   // estado: "done" (recorrido), "current" (donde estoy), "next" (siguiente opción)
   const pasos = [
     { nombre: "Área", estado: "done" },
     { nombre: "UCI", estado: "done" },
     { nombre: "Contingencia", estado: "done" },
-    { nombre: "Falla en el sistema HVAC", href: "contingencia.html", estado: equipoActual ? "done" : "current" },
-    { nombre: "Tecnología", href: "contingencia.html#tecnologias", estado: equipoActual ? "current" : "next" }
+    { nombre: "Falla en el sistema HVAC", href: inicio, estado: equipoActual ? "done" : "current" },
+    { nombre: "Tecnología", href: vista === "clinico" ? "clinico.html#equipos" : "contingencia.html#tecnologias", estado: equipoActual ? "current" : "next" }
   ];
 
   cont.innerHTML = pasos.map(p => {
@@ -182,8 +192,26 @@ function activarEtapas() {
   });
 }
 
+/* Selector de vista arriba del título: Ingeniería biomédica / Personal clínico */
+function activarSelectorVista(vista) {
+  const hero = document.querySelector(".hero__inner");
+  if (!hero) return;
+  const nav = document.createElement("nav");
+  nav.className = "view-switch";
+  nav.setAttribute("aria-label", "Cambiar de versión");
+  const opciones = [
+    { perfil: "biomedica", href: "contingencia.html", texto: "Ingeniería biomédica" },
+    { perfil: "clinico", href: "clinico.html", texto: "Personal clínico" }
+  ];
+  nav.innerHTML = '<span class="view-switch__label">Versión:</span>' + opciones.map(o =>
+    `<a href="${o.href}" data-perfil="${o.perfil}"${o.perfil === vista ? ' class="is-active" aria-current="page"' : ""}>${o.texto}</a>`
+  ).join("");
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => Sesion.cambiarPerfil(a.dataset.perfil)));
+  hero.prepend(nav);
+}
+
 /* Inicialización común de las páginas internas */
-function iniciarPagina({ equipo = null } = {}) {
+function iniciarPagina({ equipo = null, vista = "biomedica" } = {}) {
   const sesion = Sesion.leer();
   if (!sesion) {
     window.location.replace("index.html");
@@ -192,7 +220,8 @@ function iniciarPagina({ equipo = null } = {}) {
 
   document.getElementById("s-centro").textContent = sesion.centro;
 
-  renderArbol(equipo);
+  renderArbol(equipo, vista);
+  activarSelectorVista(vista);
   activarEstadoContingencia();
   activarMenuOcultable();
   activarEtapas();
