@@ -39,9 +39,14 @@ function renderArbol(equipoActual) {
 
     // La lista de equipos solo aparece cuando ya se eligió una tecnología
     const sub = p.nombre === "Tecnología" && equipoActual
-      ? `<ul class="step__sub">${Object.entries(EQUIPOS).map(([id, eq]) =>
-          `<li><a href="tecnologia.html?equipo=${id}"${id === equipoActual ? ' class="is-current" aria-current="page"' : ""}>${eq.nombre}</a></li>`
-        ).join("")}</ul>`
+      ? (() => {
+          const link = id => `<li><a href="tecnologia.html?equipo=${id}"${id === equipoActual ? ' class="is-current" aria-current="page"' : ""}>${EQUIPOS[id].nombre}</a></li>`;
+          const otras = Object.keys(EQUIPOS).filter(id => !SELECCIONADAS.includes(id));
+          return `<ul class="step__sub">
+            <li class="step__group">Seleccionadas</li>${SELECCIONADAS.map(link).join("")}
+            <li class="step__group">Otras del área</li>${otras.map(link).join("")}
+          </ul>`;
+        })()
       : "";
 
     return `<li class="step is-${p.estado}"><span class="step__dot"></span>${nombre}${sub}</li>`;
@@ -50,11 +55,14 @@ function renderArbol(equipoActual) {
 
 /* Resalta el botón lateral de la sección visible */
 function activarScrollSpy() {
-  const links = [...document.querySelectorAll(".rightnav a[href^='#']")];
-  const secciones = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  if (!secciones.length) return;
+  const todos = [...document.querySelectorAll(".rightnav a[href^='#']")];
+  if (!todos.length) return;
 
   const marcar = () => {
+    // Se recalcula cada vez: algunas secciones se muestran u ocultan según el equipo
+    const links = todos.filter(a => !a.hidden);
+    const secciones = links.map(a => document.querySelector(a.getAttribute("href"))).filter(s => s && !s.hidden);
+    if (!secciones.length) return;
     const limite = window.innerHeight * 0.35;
     let actual = secciones[0];
     for (const s of secciones) {
@@ -136,6 +144,30 @@ function activarMenuOcultable() {
   });
 }
 
+/* Flecha junto al título de cada sección: al hacer clic muestra
+   en qué etapas se basa. Se usa con <h2 data-etapas="Etapas 1 y 2">Título</h2> */
+function activarEtapas() {
+  document.querySelectorAll("h2[data-etapas]").forEach(h2 => {
+    if (h2.querySelector(".etapas-btn")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "etapas-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Ver en qué etapas se basa esta sección");
+    btn.innerHTML = '<svg viewBox="0 0 26 18" aria-hidden="true"><path d="M0 0h16l10 9-10 9H0l10-9z"/></svg>';
+
+    const label = document.createElement("span");
+    label.className = "etapas-label";
+    label.textContent = h2.dataset.etapas;
+
+    btn.addEventListener("click", () => {
+      const abierto = h2.classList.toggle("etapas-open");
+      btn.setAttribute("aria-expanded", String(abierto));
+    });
+    h2.append(btn, label);
+  });
+}
+
 /* Inicialización común de las páginas internas */
 function iniciarPagina({ equipo = null } = {}) {
   const sesion = Sesion.leer();
@@ -149,6 +181,7 @@ function iniciarPagina({ equipo = null } = {}) {
   renderArbol(equipo);
   activarEstadoContingencia();
   activarMenuOcultable();
+  activarEtapas();
   activarScrollSpy();
 
   document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => Sesion.cerrar()));

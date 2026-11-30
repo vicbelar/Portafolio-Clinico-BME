@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130051010" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130051010">
+  <link rel="icon" href="img/logo.svg?v=20261130055538" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130055538">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130051010" alt="">
+        <img src="img/logo.svg?v=20261130055538" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -58,10 +58,9 @@
     <div class="content-wrap">
       <main>
 
-        <!-- 01 TECNOLOGÍA -->
+        <!-- TECNOLOGÍA -->
         <section class="section" id="tecnologia">
-          <div class="stage"><span class="tag">Etapa 2</span>Identificación y características técnicas</div>
-          <h2>Tecnología</h2>
+          <h2 data-etapas="Etapa 2">Tecnología</h2>
           <p class="lead" id="eq-funcionamiento"></p>
           <div class="cards2">
             <div class="card">
@@ -79,12 +78,23 @@
 
           <h3>Requerimiento en la UCI</h3>
           <dl class="facts" id="eq-requerimiento"></dl>
+
+          <div id="eq-extra"></div>
         </section>
 
-        <!-- 02 CONTINGENCIA -->
+        <!-- EVALUACIÓN (solo tecnologías seleccionadas) -->
+        <section class="section" id="evaluacion" hidden>
+          <h2 data-etapas="Etapa 3">Evaluación</h2>
+          <p class="intro">Se compararon tres marcas con criterios técnicos y regulatorios, sin considerar el costo. Cada criterio se calificó de 1 a 3: 3 si el equipo es la mejor opción, 2 si cumple el requisito y 1 si es la opción menos adecuada. El registro sanitario COFEPRIS vigente es un filtro obligatorio.</p>
+          <div class="selection" id="eq-seleccion"></div>
+          <div class="table-scroll"><table class="eval" id="eq-eval"></table></div>
+          <h3>Justificación técnica</h3>
+          <p id="eq-justificacion"></p>
+        </section>
+
+        <!-- CONTINGENCIA -->
         <section class="section" id="contingencia">
-          <div class="stage"><span class="tag">Etapa 2</span>Diagnóstico de necesidades ante la falla de HVAC</div>
-          <h2>Contingencia</h2>
+          <h2 data-etapas="Etapa 2">Contingencia</h2>
           <div class="cards2">
             <div class="card">
               <span class="card__label">Necesidad actual</span>
@@ -101,18 +111,23 @@
 
           <h3>Seguridad eléctrica</h3>
           <dl class="facts facts--stack" id="eq-seguridad"></dl>
+
+          <div id="eq-infra3" hidden>
+            <h3>Necesidades de infraestructura para la conversión</h3>
+            <div class="table-scroll"><table class="infra" id="eq-infra3-tabla"></table></div>
+          </div>
         </section>
 
-        <!-- 03 MANUALES -->
+        <!-- MANUALES -->
         <section class="section" id="manuales">
-          <h2>Manuales</h2>
-          <div class="card-grid card-grid--wide" id="eq-manuales"></div>
+          <h2 id="manuales-titulo">Manuales</h2>
+          <p class="intro" id="eq-docs-intro"></p>
+          <div class="doclist" id="eq-manuales"></div>
         </section>
 
-        <!-- 04 NORMATIVA -->
+        <!-- NORMATIVA -->
         <section class="section" id="normativa">
-          <div class="stage"><span class="tag">Etapa 2</span>Requisitos regulatorios de operación</div>
-          <h2>Normativa</h2>
+          <h2 data-etapas="Etapa 2">Normativa</h2>
           <h3>Nacional</h3>
           <div class="norms" id="eq-nacional"></div>
           <h3>Internacional</h3>
@@ -125,6 +140,7 @@
         <div class="rightnav__inner">
           <div class="rightnav__title">En esta página</div>
           <a href="#tecnologia">Tecnología</a>
+          <a href="#evaluacion" id="nav-evaluacion" hidden>Evaluación</a>
           <a href="#contingencia">Contingencia</a>
           <a href="#manuales">Manuales</a>
           <a href="#normativa">Normativa</a>
@@ -136,27 +152,33 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130051010"></script>
-<script src="js/app.js?v=20261130051010"></script>
+<script src="js/datos.js?v=20261130055538"></script>
+<script src="js/app.js?v=20261130055538"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";
   const eq = EQUIPOS[id];
+  const e3 = ETAPA3[id];
+
+  const $ = sel => document.getElementById(sel);
+  const lista = pares => pares.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+
+  /* Etiquetas de etapa: las secciones con datos de la Etapa 3 las suman.
+     Se ajustan antes de iniciar la página para que la flecha muestre el texto correcto. */
+  if (e3) {
+    document.querySelector("#contingencia h2").dataset.etapas = "Etapas 2 y 3";
+    $("manuales-titulo").dataset.etapas = "Etapa 3";
+  }
 
   if (iniciarPagina({ equipo: id })) {
-    const $ = sel => document.getElementById(sel);
-    const lista = pares => pares.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-    const normas = (codigos, intl) => codigos.map(c => `
-      <div class="norm">
-        <div class="norm__head"><b>${c}</b><span class="pill${intl ? " pill--intl" : ""}">${intl ? "Internacional" : "Nacional"}</span></div>
-        <p>${NORMAS[c] || ""}</p>
-      </div>`).join("");
-
     document.title = eq.nombre + " · Tecnología UCI";
     $("eq-tipo").textContent = "Tecnología · " + eq.tipo;
     $("eq-titulo").textContent = eq.titulo;
-    $("eq-meta").innerHTML = `<span class="hero__chip">Clase COFEPRIS ${eq.clase}</span>`;
+    $("eq-meta").innerHTML =
+      (e3 ? `<span class="hero__chip hero__chip--accent">Seleccionado: ${e3.modelo}</span>` : "") +
+      `<span class="hero__chip">Clase COFEPRIS ${eq.clase}</span>`;
 
+    /* ---------- Tecnología (Etapa 2) ---------- */
     $("eq-funcionamiento").textContent = eq.funcionamiento;
     $("eq-principio").textContent = eq.principio;
     $("eq-interaccion").textContent = eq.interaccion;
@@ -165,36 +187,96 @@
       ["Cantidad requerida (NOM-025-SSA3-2013)", eq.cantidad],
       ["Clasificación COFEPRIS", "Clase " + eq.clase]
     ]);
+    if (eq.extra) {
+      $("eq-extra").innerHTML = `<h3>${eq.extra.titulo}</h3><dl class="facts facts--stack">${lista(eq.extra.datos)}</dl>`;
+    }
 
+    /* ---------- Evaluación (Etapa 3) ---------- */
+    if (e3) {
+      $("evaluacion").hidden = false;
+      $("nav-evaluacion").hidden = false;
+
+      const etiqueta = i =>
+        i === e3.seleccion ? '<span class="eval__tag eval__tag--sel">Seleccionado</span>' :
+        i === e3.segunda ? '<span class="eval__tag">2.ª prioridad</span>' :
+        e3.descartadas.includes(i) ? '<span class="eval__tag eval__tag--out">Sin registro COFEPRIS</span>' : "";
+      const clase = i => i === e3.seleccion ? ' class="is-selected"' : e3.descartadas.includes(i) ? ' class="is-out"' : "";
+
+      $("eq-seleccion").innerHTML = `
+        <div class="selection__main">
+          <span class="card__label">Selección final</span>
+          <strong>${e3.modelo}</strong>
+          <p>${e3.resumen}</p>
+        </div>
+        ${e3.segunda !== null ? `<div class="selection__alt"><span class="card__label">2.ª prioridad</span><strong>${e3.marcas[e3.segunda]}</strong></div>` : ""}`;
+
+      $("eq-eval").innerHTML = `
+        <thead><tr><th scope="col">Criterio</th>${e3.marcas.map((m, i) => `<th scope="col"${clase(i)}>${m}${etiqueta(i)}</th>`).join("")}</tr></thead>
+        <tbody>${e3.criterios.map(([crit, req, ...celdas]) => `
+          <tr><th scope="row">${crit}<small>${req}</small></th>${celdas.map(([txt, pts], i) =>
+            `<td${clase(i)}><span class="pts pts--${pts}" title="${pts} puntos">${pts}</span>${txt}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th>${e3.marcas.map((m, i) => {
+          // El total se calcula sumando los puntos de cada criterio
+          const total = e3.criterios.reduce((suma, c) => suma + c[2 + i][1], 0);
+          return `<td${clase(i)}><b>${total} pts</b></td>`;
+        }).join("")}</tr></tfoot>`;
+
+      $("eq-justificacion").textContent = e3.justificacion;
+    }
+
+    /* ---------- Contingencia (Etapas 2 y 3) ---------- */
     $("eq-actual").textContent = eq.actual || "No se identificó una necesidad específica en el diagnóstico.";
     $("eq-futura").textContent = eq.futura || "No se identificó una necesidad adicional ante la falla de HVAC.";
     $("eq-contingencia").textContent = eq.contingencia;
     $("eq-seguridad").innerHTML = lista(eq.seguridad);
 
-    $("eq-nacional").innerHTML = normas(eq.normas.nacional, false);
-    $("eq-internacional").innerHTML = normas(eq.normas.internacional, true);
+    if (e3) {
+      $("eq-infra3").hidden = false;
+      const estado = s => `<span class="state state--${s === "Cumple" ? "ok" : s === "Falta" ? "no" : "check"}">${s}</span>`;
+      $("eq-infra3-tabla").innerHTML = `
+        <thead><tr><th scope="col">Qué revisar</th><th scope="col">Valor requerido</th><th scope="col">Estado</th><th scope="col">Acción o compra</th><th scope="col">Responsable</th><th scope="col">Norma</th></tr></thead>
+        <tbody>${e3.infraestructura.map(([que, valor, est, accion, quien, norma]) =>
+          `<tr><th scope="row">${que}</th><td>${valor}</td><td>${estado(est)}</td><td>${accion}</td><td>${quien}</td><td class="muted">${norma}</td></tr>`).join("")}
+        </tbody>`;
+    }
 
+    /* ---------- Manuales y documentación ---------- */
     const docIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
-    const capIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>';
     const dlIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 
-    const manuales = [
-      { titulo: "Manual técnico", archivo: eq.manuales.tecnico, icono: docIcon },
-      { titulo: "Capacitación de Personal", archivo: eq.manuales.capacitacion, icono: capIcon }
+    const documentos = e3 ? e3.documentos : [
+      { titulo: "Manual técnico", publico: "Ingeniería biomédica", contenido: "", fase: "", archivo: eq.manuales.tecnico },
+      { titulo: "Capacitación de Personal", publico: "Personal clínico", contenido: "", fase: "", archivo: eq.manuales.capacitacion }
     ];
+    $("eq-docs-intro").textContent = e3
+      ? "Documentación de conversión para " + e3.modelo + ", por público y fase del protocolo."
+      : "Manuales del equipo.";
 
-    $("eq-manuales").innerHTML = manuales.map(m => m.archivo
-      ? `<a class="tile" href="${m.archivo}" download>
-           <div class="tile__icon">${m.icono}</div>
-           <strong>${m.titulo}</strong>
-           <small>${dlIcon} Descargar documento</small>
-         </a>`
-      : `<div class="tile is-disabled" aria-disabled="true">
-           <div class="tile__icon">${m.icono}</div>
-           <strong>${m.titulo}</strong>
-           <small>Disponible próximamente</small>
-         </div>`
-    ).join("");
+    $("eq-manuales").innerHTML = documentos.map(d => {
+      const accion = d.archivo
+        ? `<a class="doc__btn" href="${d.archivo}" download>${dlIcon} Descargar</a>`
+        : `<span class="doc__btn is-disabled" aria-disabled="true">Disponible próximamente</span>`;
+      return `
+        <article class="doc">
+          <div class="doc__icon">${docIcon}</div>
+          <div class="doc__body">
+            <strong>${d.titulo}</strong>
+            <span class="doc__meta">${d.publico}${d.fase ? " · " + d.fase : ""}</span>
+            ${d.contenido ? `<p>${d.contenido}</p>` : ""}
+            ${accion}
+          </div>
+        </article>`;
+    }).join("");
+
+    /* ---------- Normativa ---------- */
+    const normas = (codigos, intl) => codigos.map(c => `
+      <div class="norm">
+        <div class="norm__head"><b>${c}</b><span class="pill${intl ? " pill--intl" : ""}">${intl ? "Internacional" : "Nacional"}</span></div>
+        <p>${NORMAS[c] || ""}</p>
+      </div>`).join("");
+    $("eq-nacional").innerHTML = normas(eq.normas.nacional, false);
+    $("eq-internacional").innerHTML = normas(eq.normas.internacional, true);
   }
 </script>
 </body>
