@@ -428,6 +428,200 @@ a.tile small { color: var(--accent); font-weight: 500; }
   border-top: 1px solid var(--border);
 }
 
+/* ---------------- CONTENIDO ---------------- */
+
+.section h3 {
+  font-size: 1.08rem; font-weight: 700;
+  color: var(--navy-900);
+  margin: 32px 0 14px;
+}
+.section h4 { font-size: 1rem; font-weight: 700; color: var(--navy-900); margin: 0 0 10px; }
+.muted { color: var(--text-muted); }
+.lead { font-size: 1.05rem !important; line-height: 1.7; }
+
+/* Etiqueta de etapa sobre cada título de sección */
+.stage {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-size: .82rem; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: var(--navy-800); color: #fff;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* Chips dentro de la franja de título */
+.hero__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero__chip {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  font-size: .82rem; color: #e6ecf8;
+}
+
+/* Datos clave (definición) */
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px; margin: 0 0 8px;
+  background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.facts > div { background: var(--surface); padding: 14px 16px; }
+.facts dt {
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 4px;
+}
+.facts dd { margin: 0; font-size: .95rem; }
+.facts--stack { grid-template-columns: 1fr; }
+.facts--stack > div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; }
+.facts--stack dt { margin: 0; }
+
+/* Recuadro destacado */
+.callout {
+  margin: 24px 0 8px;
+  padding: 18px 22px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.callout__label {
+  display: block;
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent-dark); margin-bottom: 6px;
+}
+.callout p { font-size: 1.05rem !important; font-weight: 500; color: var(--navy-900); }
+
+/* Indicadores */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px; margin-bottom: 18px;
+}
+.stat {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px 18px;
+  background: var(--slate-100);
+  border-radius: var(--radius);
+}
+.stat__value { font-size: 1.7rem; font-weight: 700; line-height: 1.1; color: var(--navy-900); }
+.stat__label { font-size: .84rem; color: var(--text-muted); line-height: 1.4; }
+.stat--accent { background: var(--navy-800); }
+.stat--accent .stat__value { color: #fff; }
+.stat--accent .stat__label { color: var(--accent-light); }
+
+/* Listas */
+.list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.list li { font-size: .97rem; padding-left: 4px; }
+.list li::marker { color: var(--accent); }
+
+/* Objetivos SMART */
+.smart { margin: 0; border-top: 1px solid var(--border); }
+.smart > div {
+  display: grid; grid-template-columns: 130px 1fr; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.smart dt { font-weight: 700; color: var(--accent); }
+.smart dd { margin: 0; font-size: .95rem; }
+
+/* Grupos de tarjetas por tipo */
+.tile-group + .tile-group { margin-top: 26px; }
+.tile-group__title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--navy-800); margin-bottom: 12px;
+}
+.tile-group__title span {
+  padding: 1px 8px; border-radius: 999px;
+  background: var(--slate-100); color: var(--text-muted);
+  font-size: .72rem; letter-spacing: 0;
+}
+
+/* Tarjetas de dos columnas */
+.cards2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+.card {
+  padding: 18px 20px;
+  background: var(--slate-100);
+  border-radius: var(--radius);
+}
+.card__label {
+  display: block;
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 6px;
+}
+.card p { font-size: .95rem !important; }
+.card--accent { background: var(--navy-800); }
+.card--accent .card__label { color: var(--accent-light); }
+.card--accent p { color: #fff; }
+
+/* Línea de etapas del protocolo */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline__item { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding-bottom: 26px; }
+.timeline__item::before {
+  content: ""; position: absolute; left: 19px; top: 40px; bottom: 0;
+  width: 2px; background: var(--border);
+}
+.timeline__item:last-child { padding-bottom: 0; }
+.timeline__item:last-child::before { display: none; }
+.timeline__num {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--navy-800); color: #fff; font-weight: 700;
+}
+.timeline__body h4 { margin-top: 9px; }
+.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.docs li {
+  padding: 12px 14px;
+  background: var(--slate-100);
+  border-radius: var(--radius);
+  font-size: .86rem; color: var(--text-muted);
+}
+.docs b { color: var(--navy-900); font-size: .93rem; }
+.docs span { display: block; margin-top: 4px; color: var(--text); font-size: .9rem; }
+.docs em { display: block; margin-top: 4px; font-style: normal; color: var(--text-muted); font-size: .84rem; }
+
+/* Normas */
+.norms { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.norm {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.norm__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.norm__head b { color: var(--navy-900); font-size: .95rem; }
+.norm p { font-size: .9rem !important; color: var(--text-muted); }
+.pill {
+  flex-shrink: 0;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-dark);
+  font-size: .72rem; font-weight: 600;
+}
+.pill--intl { background: var(--slate-100); color: var(--navy-700); }
+
+/* Referencias (APA 7) */
+.refs-note { margin: -6px 0 14px !important; font-size: .84rem !important; }
+.refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.refs li {
+  padding-left: 28px; text-indent: -28px;   /* sangría francesa */
+  font-size: .86rem; line-height: 1.55; color: var(--text);
+}
+.refs a { color: var(--accent-dark); word-break: break-all; }
+.refs a:hover { color: var(--accent); }
+
+/* Subgrupos del seguimiento lateral */
+.step__group {
+  padding: 10px 12px 2px;
+  font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: #7f93b8;
+}
+
+@media (max-width: 640px) {
+  .facts--stack > div, .smart > div { grid-template-columns: 1fr; gap: 4px; }
+}
+
 /* ---------------- MENÚ LATERAL OCULTABLE (computador) ---------------- */
 
 .sidebar__handle { display: none; }

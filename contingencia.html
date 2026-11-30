@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261129073610" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261129073610">
+  <link rel="icon" href="img/logo.svg?v=20261130051010" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130051010">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261129073610" alt="">
+        <img src="img/logo.svg?v=20261130051010" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -51,36 +51,274 @@
       <div class="hero__inner">
         <div class="eyebrow">UCI · Contingencia · Falla en el sistema HVAC</div>
         <h1>Solución de problemática</h1>
+        <div class="hero__meta">
+          <span class="hero__chip">Hospital Metropolitano</span>
+          <span class="hero__chip">Cuidados intensivos</span>
+          <span class="hero__chip">Contingencia: falla eléctrica</span>
+        </div>
       </div>
     </div>
 
     <div class="content-wrap">
       <main>
 
-        <!-- 01 CONTEXTO -->
+        <!-- ============ CONTEXTO · ETAPA 1 ============ -->
         <section class="section" id="contexto">
+          <div class="stage"><span class="tag">Etapa 1</span>Conoce tu área, luego define el problema</div>
           <h2>Contexto</h2>
-          <!-- Reemplazar el párrafo siguiente por el contenido real -->
-          <p class="placeholder">Contenido pendiente: describir la situación, el alcance de la falla y su impacto en la UCI.</p>
+
+          <dl class="facts">
+            <div><dt>Hospital</dt><dd>Hospital Metropolitano</dd></div>
+            <div><dt>Área clínica</dt><dd>Cuidados intensivos</dd></div>
+            <div><dt>Detonante</dt><dd>Sistema HVAC (calefacción, ventilación y aire acondicionado)</dd></div>
+            <div><dt>Contingencia</dt><dd>Falla eléctrica</dd></div>
+          </dl>
+
+          <div class="callout">
+            <span class="callout__label">Planteamiento del problema</span>
+            <p>Las fallas constantes dentro del sistema HVAC provocan infecciones entrecruzadas en los pacientes de la UCI, lo cual compromete su salud.</p>
+          </div>
+
+          <h3>Análisis de modo y efecto de falla (FMEA)</h3>
+          <div class="stats">
+            <div class="stat"><span class="stat__value">6</span><span class="stat__label">Gravedad (S)</span></div>
+            <div class="stat"><span class="stat__value">4</span><span class="stat__label">Ocurrencia (O)</span></div>
+            <div class="stat"><span class="stat__value">2</span><span class="stat__label">Detección (D)</span></div>
+            <div class="stat stat--accent"><span class="stat__value">48</span><span class="stat__label">RPN</span></div>
+          </div>
+          <p><strong>Efecto clínico.</strong> Los pacientes de la UCI son críticos y, en su mayoría, están sedados e intubados. Sin regulación de la ventilación y la temperatura, su propia regulación térmica se ve afectada y la temperatura corporal aumenta; además, algunas máquinas generan calor que eleva aún más la temperatura del área. Aumenta la posibilidad de contaminación cruzada entre cubículos —con infecciones y propagación de bacterias— y la humedad, lo que favorece hongos y flema en los ventiladores mecánicos.</p>
+          <p class="muted">Causa identificada: falla eléctrica.</p>
+
+          <h3>Validación con personal médico</h3>
+          <p>Se aplicó un cuestionario a dos médicos que trabajaron en el Hospital Metropolitano y que tuvieron interacción con la UCI y con situaciones de fallas eléctricas, ventilación o control de temperatura.</p>
+          <div class="stats">
+            <div class="stat"><span class="stat__value">5/5</span><span class="stat__label">Importancia de mantener el HVAC funcionando sin interrupción</span></div>
+            <div class="stat"><span class="stat__value">5/5</span><span class="stat__label">Riesgo para los pacientes si una falla eléctrica lo interrumpe</span></div>
+            <div class="stat"><span class="stat__value">5/5</span><span class="stat__label">Necesidad de un protocolo específico</span></div>
+            <div class="stat stat--accent"><span class="stat__value">0 de 2</span><span class="stat__label">Conocen un protocolo para esta situación</span></div>
+          </div>
+          <ul class="list">
+            <li><strong>Riesgos señalados:</strong> pérdida del control de agentes infecciosos, vulnerabilidad de los pacientes con ventilación mecánica invasiva, alteración de la temperatura y de la calidad del aire, y dificultad para mantener el aislamiento. El calor también puede llevar al personal a retirarse el equipo de protección.</li>
+            <li><strong>Prioridad en los primeros minutos:</strong> proteger a los pacientes y asegurar el funcionamiento de ventiladores, monitores y máquinas de diálisis.</li>
+            <li><strong>Tiempo de respuesta:</strong> un médico considera necesario actuar de inmediato; el otro, en un plazo de una a dos horas.</li>
+            <li><strong>Conclusión:</strong> ambos coinciden en que una falla eléctrica que comprometa el HVAC de la UCI requiere una estrategia formal de contingencia.</li>
+          </ul>
+
+          <h3>Objetivos SMART</h3>
+          <dl class="smart">
+            <div><dt>Específico</dt><dd>Programa riguroso de evaluación técnica y mantenimiento preventivo, con revisión semanal de los canales de ventilación, cálculo del tiempo medio de reparación (MTTR) y reemplazo inmediato de filtros absolutos y absorbentes.</dd></div>
+            <div><dt>Medible</dt><dd>100% de cumplimiento de las revisiones semanales programadas y un MTTR menor a 2 horas para fallas menores (sensores, filtros, bombas).</dd></div>
+            <div><dt>Alcanzable</dt><dd>Calendarización estricta de evaluaciones y equipos de enfriamiento independientes de los canales centrales.</dd></div>
+            <div><dt>Relevante</dt><dd>Previene la contaminación cruzada entre cubículos, las infecciones y la propagación de bacterias, así como el aumento de humedad, hongos y temperatura.</dd></div>
+            <div><dt>Temporal</dt><dd>Capacitación inmediata del personal involucrado e implementación de las acciones dos semanas después.</dd></div>
+          </dl>
         </section>
 
-        <!-- 02 TECNOLOGÍAS -->
+        <!-- ============ TECNOLOGÍAS · ETAPA 2 ============ -->
         <section class="section" id="tecnologias">
+          <div class="stage"><span class="tag">Etapa 2</span>Convertir un problema en un plan tecnológico</div>
           <h2>Tecnologías</h2>
-          <p class="intro">Seleccione un equipo para revisar su información técnica, manuales y normativa.</p>
-          <div class="card-grid" id="equipos"></div>
+          <p class="intro">Equipos identificados para la UCI, organizados por tipo. Seleccione uno para ver su funcionamiento, sus necesidades ante la falla de HVAC, sus manuales y su normativa.</p>
+          <div id="equipos"></div>
+
+          <h3>Monitoreo en la UCI</h3>
+          <dl class="facts facts--stack">
+            <div><dt>Tipos de monitores</dt><dd>Monitores de alta complejidad estacionarios en cada cama, monitores modulares que integran distintos parámetros y monitores intrahospitalarios para vigilar al paciente cuando se retira de su cama.</dd></div>
+            <div><dt>Parámetros críticos</dt><dd>Frecuencia cardíaca, frecuencia respiratoria, presión arterial, PANI, SpO₂, temperatura y ETCO₂, más los parámetros específicos que requiera cada paciente.</dd></div>
+            <div><dt>Características a exigir</dt><dd>Alarmas visuales y audibles en distintos tonos, conexión a estación central, batería de respaldo, almacenamiento de datos numéricos y gráficos, facilidad de limpieza y buena ventilación.</dd></div>
+          </dl>
         </section>
 
-        <!-- 03 PROTOCOLO -->
+        <!-- ============ PROTOCOLO · ETAPAS 1 Y 2 ============ -->
         <section class="section" id="protocolo">
+          <div class="stage"><span class="tag">Etapas 1 y 2</span>Propuesta de solución y mapeo de documentación</div>
           <h2>Protocolo</h2>
-          <p class="placeholder">Contenido pendiente: detallar los pasos del protocolo de actuación ante la contingencia.</p>
+          <p class="intro">La reconversión de la UCI ante una falla del sistema HVAC contempla la identificación de riesgos ambientales, la evaluación y posible reubicación de pacientes, la continuidad del soporte vital, la atención de la falla y la verificación de condiciones seguras antes de restablecer las operaciones.</p>
+
+          <h3>Propuesta de solución</h3>
+          <ul class="list">
+            <li><strong>Reubicación de pacientes</strong> en habitaciones aisladas con ventilación natural, reacondicionando habitaciones sin uso durante la revisión de la ventilación.</li>
+            <li><strong>Revisión semanal</strong> de los canales de ventilación y uso de filtros inmediatos (bolsa con material que absorbe partículas).</li>
+            <li><strong>Control térmico:</strong> equipos de enfriamiento independientes de los canales de ventilación, unidades portátiles de enfriamiento o calefacción, y mantas térmicas o enfriamiento pasivo para los pacientes.</li>
+            <li><strong>Limpieza cada 5 horas</strong> del equipo conectado al paciente.</li>
+            <li><strong>Evaluación de ingeniería del MTTR:</strong> de 1 a 2 horas si la causa es un filtro, una bomba o un sensor; el impacto será prolongado si cae un chiller principal.</li>
+            <li><strong>Manual y capacitación</strong> con estrategias y requerimientos que integren al personal médico, de enfermería y de limpieza de la UCI en la prevención, la respuesta durante la crisis y la recuperación de los equipos.</li>
+          </ul>
+
+          <h3>Etapas de la reconversión</h3>
+          <ol class="timeline">
+            <li class="timeline__item">
+              <span class="timeline__num">1</span>
+              <div class="timeline__body">
+                <h4>Identificación de la falla y evaluación de riesgos</h4>
+                <ul class="docs">
+                  <li><b>Manual técnico</b> · Mantenimiento e ingeniería hospitalaria<span>Procedimiento para identificar fallas en el HVAC y revisar sus componentes principales. <em>Sistema HVAC, filtros y controles de ventilación.</em></span></li>
+                  <li><b>Guía de verificación</b> · Enfermería e ingeniería biomédica<span>Registro de temperatura, humedad y otras condiciones ambientales. <em>Termómetros y monitoreo ambiental.</em></span></li>
+                  <li><b>Protocolo de contingencia</b> · Personal médico y responsables de la UCI<span>Criterios para evaluar el riesgo de los pacientes y decidir si se suspende el uso de ciertos espacios. <em>Monitoreo ambiental y monitores fisiológicos.</em></span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__num">2</span>
+              <div class="timeline__body">
+                <h4>Preparación para la reubicación de pacientes</h4>
+                <ul class="docs">
+                  <li><b>Protocolo de traslado</b> · Personal médico y de enfermería<span>Criterios para priorizar pacientes, determinar su estabilidad clínica y coordinar su reubicación. <em>Monitores fisiológicos, ventiladores mecánicos y bombas de infusión.</em></span></li>
+                  <li><b>Lista de verificación</b> · Ingeniería biomédica y enfermería<span>Revisión del funcionamiento, baterías y accesorios de los equipos para el traslado. <em>Ventiladores de transporte, monitores portátiles y bombas de infusión.</em></span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__num">3</span>
+              <div class="timeline__body">
+                <h4>Traslado y preparación de espacios</h4>
+                <ul class="docs">
+                  <li><b>Guía rápida</b> · Personal médico, enfermería y terapia respiratoria<span>Preparación del soporte ventilatorio y del monitoreo durante el traslado. <em>Ventiladores de transporte, oxímetros y monitores fisiológicos.</em></span></li>
+                  <li><b>Guía de traslado seguro</b> · Personal médico y de enfermería<span>Indicaciones para mantener el monitoreo y el soporte vital durante el traslado. <em>Monitores portátiles, ventiladores de transporte, bombas de infusión e incubadoras de traslado.</em></span></li>
+                  <li><b>Lista de verificación</b> · Ingeniería biomédica y mantenimiento<span>Revisión de contactos eléctricos, gases medicinales y espacio en las áreas receptoras. <em>Camas, ventiladores, monitores y bombas de infusión.</em></span></li>
+                  <li><b>Procedimiento de limpieza y desinfección</b> · Enfermería y control de infecciones<span>Limpieza de espacios, superficies y equipos antes de recibir pacientes. <em>Camas, monitores y equipos de soporte vital.</em></span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__num">4</span>
+              <div class="timeline__body">
+                <h4>Atención de la falla y seguimiento ambiental</h4>
+                <ul class="docs">
+                  <li><b>Manual de mantenimiento</b> · Mantenimiento e ingeniería hospitalaria<span>Procedimientos para inspeccionar, intervenir y verificar los componentes afectados del HVAC. <em>Sistema HVAC, ventiladores, filtros y controles ambientales.</em></span></li>
+                  <li><b>Formato de registro</b> · Ingeniería hospitalaria y responsables de la UCI<span>Seguimiento de temperatura, humedad y otras variables durante la contingencia. <em>Instrumentos de medición y monitoreo ambiental.</em></span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__num">5</span>
+              <div class="timeline__body">
+                <h4>Verificación y restablecimiento de operaciones</h4>
+                <ul class="docs">
+                  <li><b>Guía de revisión de equipos</b> · Ingeniería biomédica y enfermería<span>Verificación de alarmas, alimentación eléctrica y funcionamiento de los dispositivos en operación. <em>Ventiladores, monitores, bombas de infusión e incubadoras.</em></span></li>
+                  <li><b>Lista de verificación</b> · Mantenimiento e ingeniería hospitalaria<span>Funcionamiento del HVAC y condiciones ambientales antes de reutilizar los espacios. <em>Sistema HVAC y monitoreo ambiental.</em></span></li>
+                  <li><b>Formato de inspección</b> · Ingeniería biomédica<span>Estado y funcionamiento de los equipos antes de reincorporarlos al servicio. <em>Ventiladores, monitores, bombas de infusión y demás equipos.</em></span></li>
+                  <li><b>Protocolo de reincorporación</b> · Personal médico, enfermería y responsables de la UCI<span>Criterios para organizar el retorno de pacientes una vez confirmada la seguridad del área. <em>Camas, ventiladores, monitores y bombas de infusión.</em></span></li>
+                  <li><b>Reporte de incidente</b> · Ingeniería hospitalaria y biomédica<span>Registro de la falla, acciones correctivas, verificaciones y recomendaciones para futuras contingencias. <em>Sistema HVAC y equipos médicos afectados.</em></span></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </section>
 
-        <!-- 04 NORMATIVA -->
+        <!-- ============ NORMATIVA · ETAPAS 1 Y 2 ============ -->
         <section class="section" id="normativa">
+          <div class="stage"><span class="tag">Etapas 1 y 2</span>Referencias técnicas y regulatorias</div>
           <h2>Normativa</h2>
-          <p class="placeholder">Contenido pendiente: indicar la normativa aplicable.</p>
+          <p class="intro">Regulaciones y referencias que aplican a la infraestructura, la ventilación y el funcionamiento de la UCI. La normativa específica de cada equipo está en su ficha.</p>
+
+          <h3>Bitácora de fuentes</h3>
+          <div class="norms">
+            <div class="norm">
+              <div class="norm__head"><b>NOM-025-SSA3-2013</b><span class="pill">Nacional</span></div>
+              <p>Criterios mínimos de organización y funcionamiento de las unidades de cuidados intensivos: atención al paciente, personal, espacios, equipo e instrumental. Solicita reguladores de temperatura de 23 a 38 °C.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>NOM-016-SSA3-2012</b><span class="pill">Nacional</span></div>
+              <p>Características mínimas de infraestructura y equipamiento del área, desde el acceso a cirugía, urgencias y hospitalización hasta el sanitizado de manos del personal; permite medir el nivel de riesgo de un equipo.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>NOM-045-SSA2-2005</b><span class="pill">Nacional</span></div>
+              <p>Considera a las UCI áreas de alto riesgo: exige condiciones de infraestructura, instalaciones eléctricas, flujos y filtración de aire, y procedimientos de limpieza para prevenir infecciones nosocomiales.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>NOM-001-SEDE-2012</b><span class="pill">Nacional</span></div>
+              <p>Seguridad de las instalaciones eléctricas.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>COFEPRIS · Guía de Buenas Prácticas</b><span class="pill">Nacional</span></div>
+              <p>Tecnología necesaria para la central de enfermería, aislamiento, suministro de oxígeno y más. Exige un sistema de control térmico y ventilación que mantenga la temperatura entre 24 y 28 °C.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>MOCEBPASS · Consejo de Salubridad General</b><span class="pill">Nacional</span></div>
+              <p>Buenas prácticas y evaluación de establecimientos de atención médica.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>ANSI/ASHRAE/ASHE 170-2025</b><span class="pill pill--intl">EE. UU.</span></div>
+              <p>Diseño de la ventilación y el clima en espacios de salud: cambios de aire, presión entre cuartos, temperatura, humedad y filtración.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>ASHRAE/ASHE Guideline 43-2025</b><span class="pill pill--intl">EE. UU.</span></div>
+              <p>Operación y mantenimiento de sistemas de ventilación como el HVAC una vez instalados.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>CDC/HICPAC (2024)</b><span class="pill pill--intl">EE. UU.</span></div>
+              <p>Recomienda un plan de contingencia ante una falla eléctrica general y dar prioridad a recuperar la ventilación en áreas críticas como la UCI (Categoría IC). El HVAC debe recibir mantenimiento para controlar la humedad y las partículas.</p>
+            </div>
+            <div class="norm">
+              <div class="norm__head"><b>NHS HTM 03-01</b><span class="pill pill--intl">Reino Unido</span></div>
+              <p>Diseño, funcionamiento, instalación y pruebas de la ventilación especializada según el tipo de área clínica y el estado de los pacientes.</p>
+            </div>
+          </div>
+
+          <h3>Referencias</h3>
+          <p class="muted refs-note">Formato APA 7 · Etapas 1 y 2</p>
+          <ol class="refs">
+            <li>American Society of Heating, Refrigerating and Air-Conditioning Engineers. (2025a). <i>ANSI/ASHRAE/ASHE Standard 170-2025: Ventilation of health care facilities.</i> <a href="https://store.accuristech.com/standards/ashrae-170-2025?product_id=3041672" target="_blank" rel="noopener">https://store.accuristech.com/standards/ashrae-170-2025?product_id=3041672</a></li>
+            <li>American Society of Heating, Refrigerating and Air-Conditioning Engineers. (2025b). <i>ASHRAE/ASHE Guideline 43-2025: Operations guideline for ventilation of health care facilities.</i> <a href="https://www.ashrae.org/technical-resources/bookstore/health-care-facilities-resources" target="_blank" rel="noopener">https://www.ashrae.org/technical-resources/bookstore/health-care-facilities-resources</a></li>
+            <li>Centers for Disease Control and Prevention. (2024). <i>Guidelines for environmental infection control in health-care facilities: Recommendations of CDC and the Healthcare Infection Control Practices Advisory Committee (HICPAC).</i> U.S. Department of Health and Human Services. <a href="https://www.cdc.gov/infection-control/hcp/environmental-control/recommendations.html" target="_blank" rel="noopener">https://www.cdc.gov/infection-control/hcp/environmental-control/recommendations.html</a></li>
+            <li>Comisión Federal para la Protección contra Riesgos Sanitarios. (s.f.). <i>Guía para la obtención del registro sanitario de dispositivos médicos.</i> Gobierno de México. <a href="https://www.gob.mx/cms/uploads/attachment/file/910280/Gu_a_para_la_obtenci_n_del_Registro_Sanitario_de_Dispositivos_M_dicos.pdf" target="_blank" rel="noopener">https://www.gob.mx/cms/uploads/attachment/file/910280/Gu_a_para_la_obtenci_n_del_Registro_Sanitario_de_Dispositivos_M_dicos.pdf</a></li>
+            <li>Comisión Federal para la Protección contra Riesgos Sanitarios. (2017). <i>Guía de buenas prácticas para establecimientos de atención médica hospitalaria.</i> Gobierno de México. <a href="https://www.gob.mx/cofepris/documentos/guia-de-buenas-practicas-para-establecimientos-de-atencion-medica-hospitalaria" target="_blank" rel="noopener">https://www.gob.mx/cofepris/documentos/guia-de-buenas-practicas-para-establecimientos-de-atencion-medica-hospitalaria</a></li>
+            <li>Comisión Federal para la Protección contra Riesgos Sanitarios. (2021, 16 de junio). <i>Qué hacemos.</i> Gobierno de México. <a href="https://www.gob.mx/cofepris/que-hacemos" target="_blank" rel="noopener">https://www.gob.mx/cofepris/que-hacemos</a></li>
+            <li>Comisión Permanente de la Farmacopea de los Estados Unidos Mexicanos. (s.f.). <i>Farmacopea de los Estados Unidos Mexicanos: Suplemento para dispositivos médicos</i> (5.ª ed., Apéndice II Normativo). Secretaría de Salud.</li>
+            <li>Consejo de Salubridad General. (2025, 25 de septiembre). <i>Modelo de certificación y estandarización de buenas prácticas en atención de servicios de salud.</i> Gobierno de México. <a href="https://www.gob.mx/csg/articulos/modelo-de-certificacion-y-estandarizacion-de-buenas-practicas-en-atencion-de-servicios-de-salud" target="_blank" rel="noopener">https://www.gob.mx/csg/articulos/modelo-de-certificacion-y-estandarizacion-de-buenas-practicas-en-atencion-de-servicios-de-salud</a></li>
+            <li>Dias, D., &amp; Paulo Silva Cunha, J. (2018). Wearable health devices—Vital sign monitoring, systems and technologies. <i>Sensors, 18</i>(8), Artículo 2414. <a href="https://doi.org/10.3390/s18082414" target="_blank" rel="noopener">https://doi.org/10.3390/s18082414</a></li>
+            <li>ECRI. (2019a, 1 de febrero). <i>Aspirators, thoracic</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2019b, 1 de septiembre). <i>Incubators, infant</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020a, 1 de diciembre). <i>Anesthesia units</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020b, 1 de diciembre). <i>Beds, pediatric</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020c, 1 de junio). <i>Defibrillators, external, manual; defibrillator/pacemakers, external</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020d, 1 de junio). <i>Hemodialysis units</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020e, 1 de julio). <i>Infusion pumps, large-volume</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020f, 1 de agosto). <i>Infusion pumps, syringe</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020g, 1 de diciembre). <i>Physiologic monitoring systems, acute care; neonatal; ECG monitors; monitors, central station</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020h, 1 de octubre). <i>Ventilators, intensive care</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020i, 1 de agosto). <i>Ventilators, intensive care, high-frequency</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2020j, 1 de octubre). <i>Ventilators, transport</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021a, 1 de febrero). <i>Beds, electric</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021b, 1 de enero). <i>Electrosurgical units; argon-enhanced coagulation</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021c, 1 de abril). <i>Lights, examination</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021d, 1 de febrero). <i>Monitors, vital signs</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021e, 1 de marzo). <i>Oximeters, pulse</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021f, 1 de enero). <i>Thermometers, electronic, infrared</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>ECRI. (2021g, 1 de enero). <i>Thermometers, electronic, thermistor/thermocouple, patient</i> [Guía comparativa de dispositivos]. <a href="https://www.ecri.org" target="_blank" rel="noopener">https://www.ecri.org</a></li>
+            <li>International Electrotechnical Commission. (2011). <i>Medical electrical equipment — Part 2-27: Particular requirements for the basic safety and essential performance of electrocardiographic monitoring equipment</i> (IEC 60601-2-27:2011). <a href="https://webstore.iec.ch/en/publication/2638" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/2638</a></li>
+            <li>International Electrotechnical Commission. (2012). <i>Medical electrical equipment — Part 2-24: Particular requirements for the basic safety and essential performance of infusion pumps and controllers</i> (IEC 60601-2-24:2012). <a href="https://webstore.iec.ch/en/publication/2635" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/2635</a></li>
+            <li>International Electrotechnical Commission. (2018a). <i>Medical electrical equipment — Part 2-4: Particular requirements for the basic safety and essential performance of cardiac defibrillators</i> (IEC 60601-2-4:2010+AMD1:2018 CSV). <a href="https://webstore.iec.ch/en/publication/62752" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/62752</a></li>
+            <li>International Electrotechnical Commission. (2018b). <i>Medical electrical equipment — Part 2-30: Particular requirements for the basic safety and essential performance of automated non-invasive sphygmomanometers</i> (IEC 80601-2-30:2018). <a href="https://webstore.iec.ch/publication/29812" target="_blank" rel="noopener">https://webstore.iec.ch/publication/29812</a></li>
+            <li>International Electrotechnical Commission. (2020a). <i>Medical electrical equipment — Part 1-8: General requirements for basic safety and essential performance — Collateral standard: General requirements, tests and guidance for alarm systems in medical electrical equipment and medical electrical systems</i> (IEC 60601-1-8:2006+AMD1:2012+AMD2:2020 CSV). <a href="https://webstore.iec.ch/en/publication/67388" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/67388</a></li>
+            <li>International Electrotechnical Commission. (2020b). <i>Medical electrical equipment — Part 2-31: Particular requirements for the basic safety and essential performance of external cardiac pacemakers with internal power source</i> (IEC 60601-2-31:2020). <a href="https://webstore.iec.ch/publication/66424" target="_blank" rel="noopener">https://webstore.iec.ch/publication/66424</a></li>
+            <li>International Electrotechnical Commission. (2021). <i>Medical electrical equipment — Part 2-41: Particular requirements for the basic safety and essential performance of surgical luminaires and luminaires for diagnosis</i> (IEC 60601-2-41:2021). <a href="https://webstore.iec.ch/en/publication/62677" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/62677</a></li>
+            <li>International Electrotechnical Commission. (2023a). <i>Medical electrical equipment — Part 2-19: Particular requirements for the basic safety and essential performance of infant incubators</i> (IEC 60601-2-19:2020+AMD1:2023 CSV). <a href="https://webstore.iec.ch/en/publication/89860" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/89860</a></li>
+            <li>International Electrotechnical Commission. (2023b). <i>Medical electrical equipment — Part 2-20: Particular requirements for the basic safety and essential performance of infant transport incubators</i> (IEC 60601-2-20:2020+AMD1:2023 CSV). <a href="https://webstore.iec.ch/en/publication/89861" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/89861</a></li>
+            <li>International Electrotechnical Commission. (2024a). <i>Medical electrical equipment — Part 2-34: Particular requirements for the basic safety and essential performance of invasive blood pressure monitoring equipment</i> (IEC 60601-2-34:2024). <a href="https://webstore.iec.ch/en/publication/68609" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/68609</a></li>
+            <li>International Electrotechnical Commission. (2024b). <i>Medical electrical equipment — Part 2-49: Particular requirements for the basic safety and essential performance of multifunction patient monitors</i> (IEC 80601-2-49:2018+AMD1:2024 CSV). <a href="https://webstore.iec.ch/en/publication/100456" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/100456</a></li>
+            <li>International Electrotechnical Commission. (2025a). <i>Medical electrical equipment — Part 2-16: Particular requirements for the basic safety and essential performance of haemodialysis, haemodiafiltration and haemofiltration equipment</i> (IEC 60601-2-16:2025). <a href="https://webstore.iec.ch/en/publication/104674" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/104674</a></li>
+            <li>International Electrotechnical Commission. (2025b). <i>Medical electrical equipment — Part 2-89: Particular requirements for the basic safety and essential performance of medical beds for children</i> (IEC 80601-2-89:2025). <a href="https://webstore.iec.ch/en/publication/64022" target="_blank" rel="noopener">https://webstore.iec.ch/en/publication/64022</a></li>
+            <li>International Electrotechnical Commission. (2026). <i>Medical electrical equipment — Part 2-52: Particular requirements for the basic safety and essential performance of medical beds for adults</i> (IEC 80601-2-52:2026). <a href="https://www.iso.org/standard/78472.html" target="_blank" rel="noopener">https://www.iso.org/standard/78472.html</a></li>
+            <li>International Organization for Standardization. (2016). <i>Medical gas pipeline systems — Part 1: Pipeline systems for compressed medical gases and vacuum</i> (ISO 7396-1:2016). <a href="https://www.iso.org/standard/60061.html" target="_blank" rel="noopener">https://www.iso.org/standard/60061.html</a></li>
+            <li>International Organization for Standardization. (2017). <i>Medical electrical equipment — Part 2-56: Particular requirements for basic safety and essential performance of clinical thermometers for body temperature measurement</i> (ISO 80601-2-56:2017). <a href="https://www.iso.org/standard/67348.html" target="_blank" rel="noopener">https://www.iso.org/standard/67348.html</a></li>
+            <li>International Organization for Standardization. (2018). <i>Non-invasive sphygmomanometers — Part 2: Clinical investigation of intermittent automated measurement type</i> (ISO 81060-2:2018). <a href="https://www.iso.org/standard/73339.html" target="_blank" rel="noopener">https://www.iso.org/standard/73339.html</a></li>
+            <li>International Organization for Standardization. (2021). <i>Medical electrical equipment — Part 2-87: Particular requirements for basic safety and essential performance of high-frequency ventilators</i> (ISO 80601-2-87:2021). <a href="https://www.iso.org/standard/74486.html" target="_blank" rel="noopener">https://www.iso.org/standard/74486.html</a></li>
+            <li>International Organization for Standardization. (2022). <i>Medical suction equipment — Part 1: Electrically powered suction equipment</i> (ISO 10079-1:2022). <a href="https://www.iso.org/standard/81532.html" target="_blank" rel="noopener">https://www.iso.org/standard/81532.html</a></li>
+            <li>International Organization for Standardization. (2023a). <i>Medical electrical equipment — Part 2-12: Particular requirements for basic safety and essential performance of critical care ventilators</i> (ISO 80601-2-12:2023). <a href="https://www.iso.org/standard/82707.html" target="_blank" rel="noopener">https://www.iso.org/standard/82707.html</a></li>
+            <li>International Organization for Standardization. (2023b). <i>Medical electrical equipment — Part 2-84: Particular requirements for the basic safety and essential performance of ventilators for the emergency medical services environment</i> (ISO 80601-2-84:2023). <a href="https://www.iso.org/standard/83438.html" target="_blank" rel="noopener">https://www.iso.org/standard/83438.html</a></li>
+            <li>International Organization for Standardization. (2024). <i>Preparation and quality management of fluids for haemodialysis and related therapies — Part 1: General requirements</i> (ISO 23500-1:2024). <a href="https://www.iso.org/standard/84368.html" target="_blank" rel="noopener">https://www.iso.org/standard/84368.html</a></li>
+            <li>International Organization for Standardization. (2026). <i>Medical electrical equipment — Part 2-61: Particular requirements for basic safety and essential performance of pulse oximeter equipment</i> (ISO 80601-2-61:2026). <a href="https://www.iso.org/standard/84595.html" target="_blank" rel="noopener">https://www.iso.org/standard/84595.html</a></li>
+            <li>NHS England. (2021). <i>Health Technical Memorandum 03-01: Specialised ventilation for healthcare premises. Part A.</i> <a href="https://www.england.nhs.uk/wp-content/uploads/2021/05/HTM0301-PartA-accessible-F6.pdf" target="_blank" rel="noopener">https://www.england.nhs.uk/wp-content/uploads/2021/05/HTM0301-PartA-accessible-F6.pdf</a></li>
+            <li>Secretaría de Energía. (2012, 29 de noviembre). Norma Oficial Mexicana NOM-001-SEDE-2012, Instalaciones eléctricas (utilización). <i>Diario Oficial de la Federación.</i> <a href="https://sidof.segob.gob.mx/notas/5280607" target="_blank" rel="noopener">https://sidof.segob.gob.mx/notas/5280607</a></li>
+            <li>Secretaría de Salud. (1998, 4 de febrero). Reglamento de Insumos para la Salud (Última reforma publicada el 31 de mayo de 2021). <i>Diario Oficial de la Federación.</i> <a href="https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88318.html" target="_blank" rel="noopener">https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88318.html</a></li>
+            <li>Secretaría de Salud. (2009, 20 de noviembre). Norma Oficial Mexicana NOM-045-SSA2-2005, Para la vigilancia epidemiológica, prevención y control de las infecciones nosocomiales. <i>Diario Oficial de la Federación.</i></li>
+            <li>Secretaría de Salud. (2010, 8 de julio). Norma Oficial Mexicana NOM-003-SSA3-2010, Para la práctica de la hemodiálisis. <i>Diario Oficial de la Federación.</i> <a href="https://www.dof.gob.mx/normasOficiales/4093/Salud/Salud.htm" target="_blank" rel="noopener">https://www.dof.gob.mx/normasOficiales/4093/Salud/Salud.htm</a></li>
+            <li>Secretaría de Salud. (2012, 26 de octubre). Norma Oficial Mexicana NOM-253-SSA1-2012, Para la disposición de sangre humana y sus componentes con fines terapéuticos. <i>Diario Oficial de la Federación.</i> <a href="https://www.dof.gob.mx/nota_detalle.php?codigo=5275587&amp;fecha=26/10/2012" target="_blank" rel="noopener">https://www.dof.gob.mx/nota_detalle.php?codigo=5275587&amp;fecha=26/10/2012</a></li>
+            <li>Secretaría de Salud. (2013a, 8 de enero). Norma Oficial Mexicana NOM-016-SSA3-2012, Que establece las características mínimas de infraestructura y equipamiento de hospitales y consultorios de atención médica especializada. <i>Diario Oficial de la Federación.</i> <a href="https://www.gob.mx/cms/uploads/attachment/file/512104/NOM-016-SSA3-2012.pdf" target="_blank" rel="noopener">https://www.gob.mx/cms/uploads/attachment/file/512104/NOM-016-SSA3-2012.pdf</a></li>
+            <li>Secretaría de Salud. (2013b, 17 de septiembre). Norma Oficial Mexicana NOM-025-SSA3-2013, Para la organización y funcionamiento de las unidades de cuidados intensivos. <i>Diario Oficial de la Federación.</i> <a href="https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/025ssa32013.pdf" target="_blank" rel="noopener">https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/025ssa32013.pdf</a></li>
+          </ol>
         </section>
       </main>
 
@@ -100,18 +338,23 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261129073610"></script>
-<script src="js/app.js?v=20261129073610"></script>
+<script src="js/datos.js?v=20261130051010"></script>
+<script src="js/app.js?v=20261130051010"></script>
 <script>
   if (iniciarPagina()) {
-    document.getElementById("equipos").innerHTML = Object.entries(EQUIPOS).map(([id, eq]) => `
-      <a class="tile" href="tecnologia.html?equipo=${id}">
-        <div class="tile__icon">${ICONOS[id]}</div>
-        <strong>${eq.nombre}</strong>
-        <small>Ver ficha
-          <svg class="icon" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </small>
-      </a>`).join("");
+    document.getElementById("equipos").innerHTML = TIPOS.map(tipo => {
+      const items = Object.entries(EQUIPOS).filter(([, eq]) => eq.tipo === tipo);
+      return `
+        <div class="tile-group">
+          <div class="tile-group__title">${tipo}<span>${items.length}</span></div>
+          <div class="card-grid">${items.map(([id, eq]) => `
+            <a class="tile" href="tecnologia.html?equipo=${id}">
+              <div class="tile__icon">${ICONOS[eq.icono]}</div>
+              <strong>${eq.nombre}</strong>
+            </a>`).join("")}
+          </div>
+        </div>`;
+    }).join("");
   }
 </script>
 </body>

@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261129073610" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261129073610">
+  <link rel="icon" href="img/logo.svg?v=20261130051010" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130051010">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261129073610" alt="">
+        <img src="img/logo.svg?v=20261130051010" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -49,8 +49,9 @@
 
     <div class="hero">
       <div class="hero__inner">
-        <div class="eyebrow">Tecnología</div>
+        <div class="eyebrow" id="eq-tipo">Tecnología</div>
         <h1 id="eq-titulo"></h1>
+        <div class="hero__meta" id="eq-meta"></div>
       </div>
     </div>
 
@@ -59,20 +60,63 @@
 
         <!-- 01 TECNOLOGÍA -->
         <section class="section" id="tecnologia">
+          <div class="stage"><span class="tag">Etapa 2</span>Identificación y características técnicas</div>
           <h2>Tecnología</h2>
-          <div id="eq-descripcion"></div>
+          <p class="lead" id="eq-funcionamiento"></p>
+          <div class="cards2">
+            <div class="card">
+              <span class="card__label">Principio fisiológico</span>
+              <p id="eq-principio"></p>
+            </div>
+            <div class="card">
+              <span class="card__label">Interacción con el paciente</span>
+              <p id="eq-interaccion"></p>
+            </div>
+          </div>
+
+          <h3>Infraestructura necesaria</h3>
+          <dl class="facts facts--stack" id="eq-infra"></dl>
+
+          <h3>Requerimiento en la UCI</h3>
+          <dl class="facts" id="eq-requerimiento"></dl>
         </section>
 
-        <!-- 02 MANUALES -->
+        <!-- 02 CONTINGENCIA -->
+        <section class="section" id="contingencia">
+          <div class="stage"><span class="tag">Etapa 2</span>Diagnóstico de necesidades ante la falla de HVAC</div>
+          <h2>Contingencia</h2>
+          <div class="cards2">
+            <div class="card">
+              <span class="card__label">Necesidad actual</span>
+              <p id="eq-actual"></p>
+            </div>
+            <div class="card card--accent">
+              <span class="card__label">Ante la falla de HVAC</span>
+              <p id="eq-futura"></p>
+            </div>
+          </div>
+
+          <h3>Operación en contingencia</h3>
+          <p id="eq-contingencia"></p>
+
+          <h3>Seguridad eléctrica</h3>
+          <dl class="facts facts--stack" id="eq-seguridad"></dl>
+        </section>
+
+        <!-- 03 MANUALES -->
         <section class="section" id="manuales">
           <h2>Manuales</h2>
           <div class="card-grid card-grid--wide" id="eq-manuales"></div>
         </section>
 
-        <!-- 03 NORMATIVA -->
+        <!-- 04 NORMATIVA -->
         <section class="section" id="normativa">
+          <div class="stage"><span class="tag">Etapa 2</span>Requisitos regulatorios de operación</div>
           <h2>Normativa</h2>
-          <div id="eq-normativa"></div>
+          <h3>Nacional</h3>
+          <div class="norms" id="eq-nacional"></div>
+          <h3>Internacional</h3>
+          <div class="norms" id="eq-internacional"></div>
         </section>
       </main>
 
@@ -81,6 +125,7 @@
         <div class="rightnav__inner">
           <div class="rightnav__title">En esta página</div>
           <a href="#tecnologia">Tecnología</a>
+          <a href="#contingencia">Contingencia</a>
           <a href="#manuales">Manuales</a>
           <a href="#normativa">Normativa</a>
         </div>
@@ -91,21 +136,43 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261129073610"></script>
-<script src="js/app.js?v=20261129073610"></script>
+<script src="js/datos.js?v=20261130051010"></script>
+<script src="js/app.js?v=20261130051010"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";
   const eq = EQUIPOS[id];
 
   if (iniciarPagina({ equipo: id })) {
-    document.title = eq.nombre + " · Tecnología UCI";
-    document.getElementById("eq-titulo").textContent = eq.titulo;
+    const $ = sel => document.getElementById(sel);
+    const lista = pares => pares.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    const normas = (codigos, intl) => codigos.map(c => `
+      <div class="norm">
+        <div class="norm__head"><b>${c}</b><span class="pill${intl ? " pill--intl" : ""}">${intl ? "Internacional" : "Nacional"}</span></div>
+        <p>${NORMAS[c] || ""}</p>
+      </div>`).join("");
 
-    textoOPendiente(document.getElementById("eq-descripcion"), eq.descripcion,
-      "Contenido pendiente: descripción del equipo, función en la UCI y consideraciones ante la falla HVAC.");
-    textoOPendiente(document.getElementById("eq-normativa"), eq.normativa,
-      "Contenido pendiente: normativa aplicable a este equipo.");
+    document.title = eq.nombre + " · Tecnología UCI";
+    $("eq-tipo").textContent = "Tecnología · " + eq.tipo;
+    $("eq-titulo").textContent = eq.titulo;
+    $("eq-meta").innerHTML = `<span class="hero__chip">Clase COFEPRIS ${eq.clase}</span>`;
+
+    $("eq-funcionamiento").textContent = eq.funcionamiento;
+    $("eq-principio").textContent = eq.principio;
+    $("eq-interaccion").textContent = eq.interaccion;
+    $("eq-infra").innerHTML = lista(eq.infra);
+    $("eq-requerimiento").innerHTML = lista([
+      ["Cantidad requerida (NOM-025-SSA3-2013)", eq.cantidad],
+      ["Clasificación COFEPRIS", "Clase " + eq.clase]
+    ]);
+
+    $("eq-actual").textContent = eq.actual || "No se identificó una necesidad específica en el diagnóstico.";
+    $("eq-futura").textContent = eq.futura || "No se identificó una necesidad adicional ante la falla de HVAC.";
+    $("eq-contingencia").textContent = eq.contingencia;
+    $("eq-seguridad").innerHTML = lista(eq.seguridad);
+
+    $("eq-nacional").innerHTML = normas(eq.normas.nacional, false);
+    $("eq-internacional").innerHTML = normas(eq.normas.internacional, true);
 
     const docIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
     const capIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>';
@@ -116,7 +183,7 @@
       { titulo: "Capacitación de Personal", archivo: eq.manuales.capacitacion, icono: capIcon }
     ];
 
-    document.getElementById("eq-manuales").innerHTML = manuales.map(m => m.archivo
+    $("eq-manuales").innerHTML = manuales.map(m => m.archivo
       ? `<a class="tile" href="${m.archivo}" download>
            <div class="tile__icon">${m.icono}</div>
            <strong>${m.titulo}</strong>
