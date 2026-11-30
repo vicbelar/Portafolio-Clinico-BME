@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130061337" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130061337">
+  <link rel="icon" href="img/logo.svg?v=20261130061515" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130061515">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130061337" alt="">
+        <img src="img/logo.svg?v=20261130061515" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -118,8 +118,8 @@
           </div>
         </section>
 
-        <!-- MANUALES -->
-        <section class="section" id="manuales">
+        <!-- MANUALES (solo tecnologías seleccionadas) -->
+        <section class="section" id="manuales" hidden>
           <h2 id="manuales-titulo">Manuales</h2>
           <p class="intro" id="eq-docs-intro"></p>
           <div class="doclist" id="eq-manuales"></div>
@@ -142,7 +142,7 @@
           <a href="#tecnologia">Tecnología</a>
           <a href="#evaluacion" id="nav-evaluacion" hidden>Evaluación</a>
           <a href="#contingencia">Contingencia</a>
-          <a href="#manuales">Manuales</a>
+          <a href="#manuales" id="nav-manuales" hidden>Manuales</a>
           <a href="#normativa">Normativa</a>
         </div>
       </nav>
@@ -152,8 +152,8 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130061337"></script>
-<script src="js/app.js?v=20261130061337"></script>
+<script src="js/datos.js?v=20261130061515"></script>
+<script src="js/app.js?v=20261130061515"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";
@@ -195,6 +195,8 @@
     if (e3) {
       $("evaluacion").hidden = false;
       $("nav-evaluacion").hidden = false;
+      $("manuales").hidden = false;
+      $("nav-manuales").hidden = false;
 
       const etiqueta = i =>
         i === e3.seleccion ? '<span class="eval__tag eval__tag--sel">Seleccionado</span>' :
