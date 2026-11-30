@@ -6,9 +6,9 @@
   <title>Falla en el sistema HVAC · UCI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261129072401" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261129072401">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/logo.svg?v=20261129073610" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261129073610">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261129072401" alt="">
+        <img src="img/logo.svg?v=20261129073610" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -47,12 +47,15 @@
       <button type="button" class="badge badge--alert" id="estado-contingencia" aria-pressed="true" title="Cambiar estado de la contingencia">Contingencia activa</button>
     </header>
 
+    <div class="hero">
+      <div class="hero__inner">
+        <div class="eyebrow">UCI · Contingencia · Falla en el sistema HVAC</div>
+        <h1>Solución de problemática</h1>
+      </div>
+    </div>
+
     <div class="content-wrap">
       <main>
-        <div class="page-head">
-          <div class="eyebrow">UCI · Contingencia · Falla en el sistema HVAC</div>
-          <h1>Solución de problemática</h1>
-        </div>
 
         <!-- 01 CONTEXTO -->
         <section class="section" id="contexto">
@@ -97,8 +100,8 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261129072401"></script>
-<script src="js/app.js?v=20261129072401"></script>
+<script src="js/datos.js?v=20261129073610"></script>
+<script src="js/app.js?v=20261129073610"></script>
 <script>
   if (iniciarPagina()) {
     document.getElementById("equipos").innerHTML = Object.entries(EQUIPOS).map(([id, eq]) => `
