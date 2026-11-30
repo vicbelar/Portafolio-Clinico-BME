@@ -210,6 +210,42 @@ function activarSelectorVista(vista) {
   hero.prepend(nav);
 }
 
+/* Barra superior: flecha para regresar al punto anterior y botón para salir */
+function activarBarraSuperior(vista) {
+  const topbar = document.querySelector(".topbar");
+  if (!topbar || topbar.querySelector(".back-btn")) return;
+  const inicio = vista === "clinico" ? "clinico.html" : "contingencia.html";
+
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "back-btn";
+  back.setAttribute("aria-label", "Regresar");
+  back.title = "Regresar";
+  back.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Regresar</span>';
+  back.addEventListener("click", () => {
+    // Regresa al punto anterior (sección o página); si no hay historial del sitio, va al inicio de su versión
+    const vieneDelSitio = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (history.length > 1 && (vieneDelSitio || location.hash)) history.back();
+    else location.href = inicio;
+  });
+
+  const salir = document.createElement("button");
+  salir.type = "button";
+  salir.className = "exit-btn";
+  salir.title = "Salir y volver a iniciar sesión";
+  salir.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Salir</span>';
+  salir.addEventListener("click", () => Sesion.cerrar());
+
+  const session = topbar.querySelector(".topbar__session");
+  topbar.insertBefore(back, session);
+  const derecha = document.createElement("div");
+  derecha.className = "topbar__right";
+  const badge = topbar.querySelector("#estado-contingencia");
+  if (badge) derecha.append(badge);
+  derecha.append(salir);
+  topbar.append(derecha);
+}
+
 /* Inicialización común de las páginas internas */
 function iniciarPagina({ equipo = null, vista = "biomedica" } = {}) {
   const sesion = Sesion.leer();
@@ -222,6 +258,7 @@ function iniciarPagina({ equipo = null, vista = "biomedica" } = {}) {
 
   renderArbol(equipo, vista);
   activarSelectorVista(vista);
+  activarBarraSuperior(vista);
   activarEstadoContingencia();
   activarMenuOcultable();
   activarEtapas();

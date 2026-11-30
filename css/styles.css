@@ -293,6 +293,22 @@ a.step__name:hover { color: #fff; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
+.topbar__session { flex: 1; min-width: 0; }
+.topbar__right { display: flex; align-items: center; gap: 10px; }
+.back-btn, .exit-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  font: inherit; font-size: .85rem; font-weight: 600;
+  color: var(--navy-800);
+  background: var(--surface);
+  border: 1px solid var(--border); border-radius: 6px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.back-btn .icon, .exit-btn .icon { width: 17px; height: 17px; }
+.back-btn:hover { background: var(--accent-soft); border-color: var(--accent-light); }
+.exit-btn:hover { background: var(--alert-100); border-color: var(--alert-600); color: var(--alert-600); }
+.back-btn:focus-visible, .exit-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .topbar__session { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: .84rem; color: var(--text-muted); }
 .topbar__session b { color: var(--text); font-weight: 600; }
 
@@ -904,6 +920,9 @@ a.tile small { color: var(--accent); font-weight: 500; }
   .menu-toggle { display: inline-flex; }
   .topbar { padding: 0 16px; }
   .topbar__session { min-width: 0; line-height: 1.3; }
+  .topbar { gap: 8px; }
+  .back-btn span, .exit-btn span { display: none; }   /* en celular solo el ícono */
+  .back-btn, .exit-btn { padding: 6px 8px; }
   .topbar__session span {
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
