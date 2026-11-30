@@ -32,6 +32,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }   /* lo oculto siempre se oculta, aunque otro estilo diga lo contrario */
+
 html { scroll-behavior: smooth; }
 
 body {
