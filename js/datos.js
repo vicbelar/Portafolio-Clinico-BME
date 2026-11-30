@@ -629,7 +629,7 @@ const ETAPA3 = {
     ],
     manuales: [
       {"tipo": "tecnico", "titulo": "Manual técnico", "publico": "Ingeniería biomédica, farmacia y TI", "contenido": "Umbral de oclusión por tipo de infusión, operación en batería, biblioteca Vigilant Drug'Lib, alarmas y verificación post-contingencia.", "archivo": "manuales/bomba-fresenius-agilia-tecnico.pdf"},
-      {"tipo": "capacitacion", "titulo": "Manual de capacitación", "publico": "Enfermería, médicos, farmacia, TI y mantenimiento", "contenido": "Programa de 3 h en cinco módulos: traslado con la bomba en batería, umbral de oclusión para microflujos, alarmas y evaluación.", "archivo": "manuales/bomba-fresenius-agilia-capacitacion.pdf"}
+      {"tipo": "capacitacion", "titulo": "Manual de capacitación", "publico": "Enfermería, médicos, farmacia, TI y mantenimiento", "contenido": "Programa de 3 h en cinco módulos: traslado con la bomba en batería, umbral de oclusión para microflujos, alarmas y evaluación.", "archivo": "manuales/bomba-fresenius-agilia-capacitacion-v3.pdf"}
     ],
     documentos: [
       { titulo: "Guía rápida", publico: "Enfermería", contenido: "Carga de jeringa, ajuste del umbral de oclusión para microflujos (jeringa de 20 mL y umbral bajo en infusiones críticas), respuesta a alarmas y operación con batería.", fase: "Fase 4", archivo: "", en: "capacitacion" },
@@ -669,7 +669,7 @@ const ETAPA3 = {
     ],
     manuales: [
       {"tipo": "tecnico", "titulo": "Manual técnico", "publico": "Ingeniería biomédica, TI y mantenimiento", "contenido": "Infraestructura y red Unity, traslado con el Patient Data Module, alarmas por prioridad y verificación post-contingencia.", "archivo": "manuales/monitor-ge-carescape-tecnico.pdf"},
-      {"tipo": "capacitacion", "titulo": "Manual de capacitación", "publico": "Enfermería, médicos, TI y mantenimiento", "contenido": "Programa de 3 h en cinco módulos: traslado con el Patient Data Module, prioridades de alarma, reconexión a la central y evaluación.", "archivo": "manuales/monitor-ge-carescape-capacitacion.pdf"}
+      {"tipo": "capacitacion", "titulo": "Manual de capacitación", "publico": "Enfermería, médicos, TI y mantenimiento", "contenido": "Programa de 3 h en cinco módulos: traslado con el Patient Data Module, prioridades de alarma, reconexión a la central y evaluación.", "archivo": "manuales/monitor-ge-carescape-capacitacion-v3.pdf"}
     ],
     documentos: [
       { titulo: "Guía rápida", publico: "Enfermería", contenido: "Prioridades de alarma, operación con batería (≈ 1.5 h) y traslado con el Patient Data Module.", fase: "Fase 3", archivo: "", en: "capacitacion" },
