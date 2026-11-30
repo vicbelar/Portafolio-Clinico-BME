@@ -126,23 +126,23 @@ a { color: inherit; }
   box-shadow: 0 0 0 4px rgba(60, 120, 200, .15);
 }
 
-/* Elección de perfil en el inicio */
-.profile-pick { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* Elección de área en el inicio: compacta, como los demás campos */
+.profile-pick { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
 .profile-pick legend { font-weight: 500; font-size: .92rem; margin-bottom: 6px; padding: 0; }
-.profile-opt {
-  display: flex; align-items: flex-start; gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--border); border-radius: 6px;
+.field .profile-opt {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  font-weight: 400; font-size: .9rem;
+  border: 1px solid var(--border); border-radius: 4px;
   background: #f7f9fb;
   cursor: pointer;
   transition: border-color .15s, background .15s;
 }
-.field .profile-opt { display: flex; margin-bottom: 0; }   /* gana sobre .field label */
 .profile-opt:hover { border-color: var(--accent-light); }
 .profile-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.field .profile-opt input { width: auto; flex-shrink: 0; margin: 4px 0 0; padding: 0; accent-color: var(--accent); box-shadow: none; }
-.profile-opt b { display: block; font-weight: 600; font-size: .95rem; }
-.profile-opt small { display: block; color: var(--text-muted); font-size: .84rem; line-height: 1.4; }
+.field .profile-opt input { width: auto; flex-shrink: 0; margin: 0; padding: 0; accent-color: var(--accent); box-shadow: none; }
+.profile-opt small { color: var(--text-muted); font-size: .84rem; }
 
 .form-error { color: var(--alert-600); font-size: .9rem; margin: -6px 0 0; min-height: 1.2em; }
 
