@@ -588,11 +588,15 @@ const ETAPA3 = {
       ["Espacio en cabecera", "≈ 45 kg con carro y turbina; 1395 × 530 × 674 mm", "Verificar con el hospital", "Medir el espacio libre junto a la cabecera sin bloquear el acceso al paciente", "Ingeniería biomédica", "NOM-025-SSA3-2013"],
       ["Turbina y sensores después de la contingencia", "Opera a 10–40 °C y 10–95 % HR; mantenimiento de la turbina cada 20 000 h", "Verificar con el hospital", "Después de la contingencia: revisar filtros de entrada de aire de la turbina y calibrar sensores de flujo y O₂", "Ingeniería biomédica", "ASHRAE 170-2025; NOM-045-SSA2-2005"]
     ],
+    manuales: [
+      {"tipo": "tecnico", "titulo": "Manual técnico", "publico": "Ingeniería biomédica, terapia respiratoria y mantenimiento", "contenido": "Respaldo eléctrico, suministro de gases, requisitos del área receptora, alarmas por prioridad, revisión previa al traslado e inspección posterior a la contingencia.", "archivo": "manuales/ventilador-mindray-sv800-tecnico.pdf"},
+      {"tipo": "capacitacion", "titulo": "Guía de capacitación del personal", "publico": "Enfermería y terapia respiratoria", "contenido": "Niveles de respuesta, lista de preparación para un traslado autorizado, reconocimiento de alarmas, simulacro y evaluación práctica.", "archivo": "manuales/ventilador-mindray-sv800-capacitacion.pdf"}
+    ],
     documentos: [
-      { titulo: "Guía rápida", publico: "Enfermería y terapia respiratoria", contenido: "Qué hacer en la falla: paso automático a batería (3–6 h) y a la turbina de respaldo, y alarmas de suministro de gas y de batería.", fase: "Fases 2 y 4", archivo: "" },
-      { titulo: "Protocolo de contingencia", publico: "Médicos intensivistas", contenido: "Criterios para mantener, ajustar o trasladar al paciente ventilado según la temperatura y la humedad del área.", fase: "Fase 1", archivo: "" },
-      { titulo: "Lista de verificación", publico: "Ingeniería biomédica y enfermería", contenido: "Carga de las dos baterías, cilindro de O₂ y accesorios antes de cada traslado.", fase: "Fase 2", archivo: "" },
-      { titulo: "Manual técnico de mantenimiento", publico: "Ingeniería biomédica", contenido: "Revisión de filtros de entrada de aire y turbina, calibración de sensores de flujo y O₂ y prueba de batería tras la contingencia.", fase: "Fase 5", archivo: "" }
+      { titulo: "Guía rápida", publico: "Enfermería y terapia respiratoria", contenido: "Qué hacer en la falla: paso automático a batería (3–6 h) y a la turbina de respaldo, y alarmas de suministro de gas y de batería.", fase: "Fases 2 y 4", archivo: "", en: "capacitacion" },
+      { titulo: "Protocolo de contingencia", publico: "Médicos intensivistas", contenido: "Criterios para mantener, ajustar o trasladar al paciente ventilado según la temperatura y la humedad del área.", fase: "Fase 1", archivo: "", en: "capacitacion" },
+      { titulo: "Lista de verificación", publico: "Ingeniería biomédica y enfermería", contenido: "Carga de las dos baterías, cilindro de O₂ y accesorios antes de cada traslado.", fase: "Fase 2", archivo: "", en: "capacitacion" },
+      { titulo: "Manual técnico de mantenimiento", publico: "Ingeniería biomédica", contenido: "Revisión de filtros de entrada de aire y turbina, calibración de sensores de flujo y O₂ y prueba de batería tras la contingencia.", fase: "Fase 5", archivo: "", en: "tecnico" }
     ]
   },
 
@@ -623,11 +627,15 @@ const ETAPA3 = {
       ["Montaje", "Poste o rack apilable", "Verificar con el hospital", "Poste o rack por cama para 2–4 bombas apiladas", "Mantenimiento", "NOM-016-SSA3-2012"],
       ["Condiciones ambientales", "5–40 °C; 20–90 % HR sin condensación; 700–1060 hPa", "Verificar con el hospital", "Vigilar la humedad: su límite de 90 % HR es igual al del monitor", "Ingeniería hospitalaria", "ASHRAE 170-2025; NOM-045-SSA2-2005"]
     ],
+    manuales: [
+      {"tipo": "tecnico", "titulo": "Manual técnico", "publico": "Ingeniería biomédica, farmacia y TI", "contenido": "Umbral de oclusión por tipo de infusión, operación en batería, biblioteca Vigilant Drug'Lib, alarmas y verificación post-contingencia.", "archivo": "manuales/bomba-fresenius-agilia-tecnico.pdf"},
+      {"tipo": "capacitacion", "titulo": "Manual de capacitación", "publico": "Enfermería, médicos, farmacia, TI y mantenimiento", "contenido": "Programa de 3 h en cinco módulos: traslado con la bomba en batería, umbral de oclusión para microflujos, alarmas y evaluación.", "archivo": "manuales/bomba-fresenius-agilia-capacitacion.pdf"}
+    ],
     documentos: [
-      { titulo: "Guía rápida", publico: "Enfermería", contenido: "Carga de jeringa, ajuste del umbral de oclusión para microflujos (jeringa de 20 mL y umbral bajo en infusiones críticas), respuesta a alarmas y operación con batería.", fase: "Fase 4", archivo: "" },
-      { titulo: "Guía de biblioteca de fármacos", publico: "Farmacia y médicos", contenido: "Límites duros y blandos de vasoactivos, sedantes e inotrópicos para microdosis en Vigilant Drug'Lib.", fase: "Fase 4", archivo: "" },
-      { titulo: "Guía de revisión de equipos", publico: "Ingeniería biomédica y enfermería", contenido: "Verificación de alarmas, batería y conexión WiFi de las bombas en uso.", fase: "Fase 4", archivo: "" },
-      { titulo: "Formato de inspección", publico: "Ingeniería biomédica", contenido: "Prueba de exactitud de flujo y de alarma de oclusión antes de reincorporar la bomba.", fase: "Fase 5", archivo: "" }
+      { titulo: "Guía rápida", publico: "Enfermería", contenido: "Carga de jeringa, ajuste del umbral de oclusión para microflujos (jeringa de 20 mL y umbral bajo en infusiones críticas), respuesta a alarmas y operación con batería.", fase: "Fase 4", archivo: "", en: "capacitacion" },
+      { titulo: "Guía de biblioteca de fármacos", publico: "Farmacia y médicos", contenido: "Límites duros y blandos de vasoactivos, sedantes e inotrópicos para microdosis en Vigilant Drug'Lib.", fase: "Fase 4", archivo: "", en: "tecnico" },
+      { titulo: "Guía de revisión de equipos", publico: "Ingeniería biomédica y enfermería", contenido: "Verificación de alarmas, batería y conexión WiFi de las bombas en uso.", fase: "Fase 4", archivo: "", en: "tecnico" },
+      { titulo: "Formato de inspección", publico: "Ingeniería biomédica", contenido: "Prueba de exactitud de flujo y de alarma de oclusión antes de reincorporar la bomba.", fase: "Fase 5", archivo: "", en: "tecnico" }
     ]
   },
 
@@ -659,11 +667,15 @@ const ETAPA3 = {
       ["Montaje", "Pared o brazo articulado en la cabecera", "Falta", "Instalar riel o brazo en cada cubículo", "Mantenimiento", "NOM-016-SSA3-2012"],
       ["Humedad del área", "Máx. 90 % HR (el límite más bajo, igual que la bomba Fresenius); 10–40 °C", "Verificar con el hospital", "Registrar la humedad; si pasa de 90 % HR, reubicar al paciente o usar deshumidificador", "Ingeniería hospitalaria", "ASHRAE 170-2025; CDC/HICPAC (2024)"]
     ],
+    manuales: [
+      {"tipo": "tecnico", "titulo": "Manual técnico", "publico": "Ingeniería biomédica, TI y mantenimiento", "contenido": "Infraestructura y red Unity, traslado con el Patient Data Module, alarmas por prioridad y verificación post-contingencia.", "archivo": "manuales/monitor-ge-carescape-tecnico.pdf"},
+      {"tipo": "capacitacion", "titulo": "Manual de capacitación", "publico": "Enfermería, médicos, TI y mantenimiento", "contenido": "Programa de 3 h en cinco módulos: traslado con el Patient Data Module, prioridades de alarma, reconexión a la central y evaluación.", "archivo": "manuales/monitor-ge-carescape-capacitacion.pdf"}
+    ],
     documentos: [
-      { titulo: "Guía rápida", publico: "Enfermería", contenido: "Prioridades de alarma, operación con batería (≈ 1.5 h) y traslado con el Patient Data Module.", fase: "Fase 3", archivo: "" },
-      { titulo: "Protocolo de traslado seguro", publico: "Médicos y enfermería", contenido: "Monitoreo continuo durante la reubicación del paciente.", fase: "Fase 3", archivo: "" },
-      { titulo: "Manual técnico de red", publico: "Ingeniería biomédica y TI", contenido: "Conexión a la red Unity y a la central de monitoreo, UPS y recuperación del enlace tras la falla.", fase: "Fase 4", archivo: "" },
-      { titulo: "Formato de registro", publico: "Ingeniería hospitalaria y responsables de la UCI", contenido: "Registro de temperatura y humedad del área durante la contingencia.", fase: "Fase 4", archivo: "" }
+      { titulo: "Guía rápida", publico: "Enfermería", contenido: "Prioridades de alarma, operación con batería (≈ 1.5 h) y traslado con el Patient Data Module.", fase: "Fase 3", archivo: "", en: "capacitacion" },
+      { titulo: "Protocolo de traslado seguro", publico: "Médicos y enfermería", contenido: "Monitoreo continuo durante la reubicación del paciente.", fase: "Fase 3", archivo: "", en: "capacitacion" },
+      { titulo: "Manual técnico de red", publico: "Ingeniería biomédica y TI", contenido: "Conexión a la red Unity y a la central de monitoreo, UPS y recuperación del enlace tras la falla.", fase: "Fase 4", archivo: "", en: "tecnico" },
+      { titulo: "Formato de registro", publico: "Ingeniería hospitalaria y responsables de la UCI", contenido: "Registro de temperatura y humedad del área durante la contingencia.", fase: "Fase 4", archivo: "", en: "tecnico" }
     ]
   },
 
@@ -696,11 +708,15 @@ const ETAPA3 = {
       ["Rayos X en cama", "Plataforma radiotransparente de 45 × 58.5 cm con funda para chasis; espacio para arco en C de 17.8–38.1 cm", "Cumple", "Confirmar que el equipo de rayos X portátil y los chasis del hospital sean compatibles con la funda de la cama", "Imagenología (Radiología)", "NOM-016-SSA3-2012"],
       ["Limpieza y microclima", "Protección IPX4; superficie Advanced Microclimate que retira calor y humedad de la piel", "Cumple", "Incluir la cama en el procedimiento de limpieza; aprovechar el microclima durante la falla del HVAC", "Control de infecciones", "NOM-045-SSA2-2005"]
     ],
+    manuales: [
+      {"tipo": "tecnico", "titulo": "Manual técnico", "publico": "Ingeniería biomédica, mantenimiento y control de infecciones", "contenido": "Especificaciones, funciones críticas, requisitos del área receptora, traslado con IntelliDrive, alarmas, limpieza y lista de verificación antes del retorno.", "archivo": "manuales/cama-baxter-progressa-tecnico.pdf"},
+      {"tipo": "capacitacion", "titulo": "Guía de capacitación del personal", "publico": "Enfermería, camilleros y personal de apoyo", "contenido": "RCP manos libres, alarmas, lista de preparación para el traslado, simulacro y evaluación práctica.", "archivo": "manuales/cama-baxter-progressa-capacitacion.pdf"}
+    ],
     documentos: [
-      { titulo: "Guía rápida", publico: "Enfermería", contenido: "RCP manos libres, posición de silla (Chair Egress), rotación lateral, alarmas de salida de cama y batería.", fase: "Fases 2 y 3", archivo: "" },
-      { titulo: "Guía de traslado", publico: "Camilleros y enfermería", contenido: "Uso del transporte motorizado IntelliDrive, frenos, batería y rutas de traslado (puertas y elevadores).", fase: "Fase 3", archivo: "" },
-      { titulo: "Procedimiento de limpieza y desinfección", publico: "Control de infecciones y limpieza", contenido: "Desinfección de la cama y la superficie antes de recibir pacientes en el área receptora.", fase: "Fase 3", archivo: "" },
-      { titulo: "Lista de verificación", publico: "Ingeniería biomédica", contenido: "Funciones de la cama, batería, báscula y superficie de microclima antes del retorno de pacientes.", fase: "Fase 5", archivo: "" }
+      { titulo: "Guía rápida", publico: "Enfermería", contenido: "RCP manos libres, posición de silla (Chair Egress), rotación lateral, alarmas de salida de cama y batería.", fase: "Fases 2 y 3", archivo: "", en: "capacitacion" },
+      { titulo: "Guía de traslado", publico: "Camilleros y enfermería", contenido: "Uso del transporte motorizado IntelliDrive, frenos, batería y rutas de traslado (puertas y elevadores).", fase: "Fase 3", archivo: "", en: "capacitacion" },
+      { titulo: "Procedimiento de limpieza y desinfección", publico: "Control de infecciones y limpieza", contenido: "Desinfección de la cama y la superficie antes de recibir pacientes en el área receptora.", fase: "Fase 3", archivo: "", en: "tecnico" },
+      { titulo: "Lista de verificación", publico: "Ingeniería biomédica", contenido: "Funciones de la cama, batería, báscula y superficie de microclima antes del retorno de pacientes.", fase: "Fase 5", archivo: "", en: "tecnico" }
     ]
   }
 };

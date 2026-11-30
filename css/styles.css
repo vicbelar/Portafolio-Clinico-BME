@@ -994,6 +994,25 @@ a.tile small { color: var(--accent); font-weight: 500; }
 @media (max-width: 1000px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .roles, .gear-grid { grid-template-columns: 1fr; } }
 
+/* Manuales descargables */
+.doclist--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.doc--manual .doc__body p { margin: 6px 0 12px; }
+.doc__kind { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.doc__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.doc__actions .doc__btn {
+  margin-top: 0; padding: 7px 14px; border-radius: 5px;
+  background: var(--accent); color: #fff; border: 1px solid var(--accent);
+  text-decoration: none;
+}
+.doc__actions .doc__btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.doc__actions .doc__btn--ghost { background: var(--surface); color: var(--accent-dark); border-color: var(--border); }
+.doc__actions .doc__btn--ghost:hover { background: var(--accent-soft); border-color: var(--accent-light); color: var(--accent-dark); }
+.doc__actions .doc__btn .icon { width: 15px; height: 15px; }
+#eq-mapa { margin-top: 28px; }
+#eq-mapa-tabla a { color: var(--accent-dark); font-weight: 600; }
+#eq-mapa-tabla th small { display: block; margin-top: 3px; font-weight: 400; font-size: .8rem; color: var(--text-muted); line-height: 1.4; }
+@media (max-width: 760px) { .doclist--2 { grid-template-columns: 1fr !important; } }
+
 /* Sin animación de scroll para quien la desactiva en su sistema */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

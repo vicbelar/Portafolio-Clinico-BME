@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130233000" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130233000">
+  <link rel="icon" href="img/logo.svg?v=20261130235000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130235000">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130233000" alt="">
+        <img src="img/logo.svg?v=20261130235000" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -133,7 +133,12 @@
         <section class="section" id="manuales" hidden>
           <h2 id="manuales-titulo">Manuales</h2>
           <p class="intro" id="eq-docs-intro"></p>
-          <div class="doclist" id="eq-manuales"></div>
+          <div class="doclist doclist--2" id="eq-manuales"></div>
+          <div id="eq-mapa" hidden>
+            <h3>Mapa de documentación (Etapa 3.2)</h3>
+            <p class="muted">Cada documento del mapa de conversión está incluido en uno de los dos manuales.</p>
+            <div class="table-scroll"><table class="infra" id="eq-mapa-tabla"></table></div>
+          </div>
         </section>
 
         <!-- NORMATIVA -->
@@ -150,8 +155,8 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130233000"></script>
-<script src="js/app.js?v=20261130233000"></script>
+<script src="js/datos.js?v=20261130235000"></script>
+<script src="js/app.js?v=20261130235000"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";
@@ -245,29 +250,33 @@
     const docIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
     const dlIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 
-    const documentos = e3 ? e3.documentos : [
-      { titulo: "Manual técnico", publico: "Ingeniería biomédica", contenido: "", fase: "", archivo: eq.manuales.tecnico },
-      { titulo: "Capacitación de Personal", publico: "Personal clínico", contenido: "", fase: "", archivo: eq.manuales.capacitacion }
-    ];
-    $("eq-docs-intro").textContent = e3
-      ? "Documentación de conversión para " + e3.modelo + ", por público y fase del protocolo."
-      : "Manuales del equipo.";
-
-    $("eq-manuales").innerHTML = documentos.map(d => {
-      const accion = d.archivo
-        ? `<a class="doc__btn" href="${d.archivo}" download>${dlIcon} Descargar</a>`
-        : `<span class="doc__btn is-disabled" aria-disabled="true">Disponible próximamente</span>`;
-      return `
-        <article class="doc">
+    if (e3) {
+      $("eq-docs-intro").textContent = "Manual técnico y manual de capacitación de " + e3.modelo + " para la contingencia. Ábrelos o descárgalos en PDF.";
+      $("eq-manuales").innerHTML = e3.manuales.map(m => `
+        <article class="doc doc--manual">
           <div class="doc__icon">${docIcon}</div>
           <div class="doc__body">
-            <strong>${d.titulo}</strong>
-            <span class="doc__meta">${d.publico}${d.fase ? " · " + d.fase : ""}</span>
-            ${d.contenido ? `<p>${d.contenido}</p>` : ""}
-            ${accion}
+            <span class="doc__kind">${m.tipo === "tecnico" ? "Técnico" : "Capacitación"}</span>
+            <strong>${m.titulo}</strong>
+            <span class="doc__meta">${m.publico}</span>
+            <p>${m.contenido}</p>
+            <div class="doc__actions">
+              <a class="doc__btn" href="${m.archivo}" target="_blank" rel="noopener">Abrir</a>
+              <a class="doc__btn doc__btn--ghost" href="${m.archivo}" download>${dlIcon} Descargar</a>
+            </div>
           </div>
-        </article>`;
-    }).join("");
+        </article>`).join("");
+
+      // Mapa de documentación: dónde quedó cada documento planeado
+      const manual = tipo => e3.manuales.find(m => m.tipo === tipo);
+      $("eq-mapa").hidden = false;
+      $("eq-mapa-tabla").innerHTML = `
+        <thead><tr><th scope="col">Documento</th><th scope="col">Público</th><th scope="col">Fase</th><th scope="col">Incluido en</th></tr></thead>
+        <tbody>${e3.documentos.map(d => {
+          const m = manual(d.en);
+          return `<tr><th scope="row">${d.titulo}<small>${d.contenido}</small></th><td>${d.publico}</td><td>${d.fase}</td><td>${m ? `<a href="${m.archivo}" target="_blank" rel="noopener">${m.titulo}</a>` : ""}</td></tr>`;
+        }).join("")}</tbody>`;
+    }
 
     /* ---------- Normativa ---------- */
     const normas = (codigos, intl) => codigos.map(c => `

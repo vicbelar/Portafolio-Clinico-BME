@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130233000" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130233000">
+  <link rel="icon" href="img/logo.svg?v=20261130235000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130235000">
 </head>
 <body data-vista="clinico">
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="clinico.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130233000" alt="">
+        <img src="img/logo.svg?v=20261130235000" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -234,8 +234,8 @@
         <!-- ============ GUÍAS ============ -->
         <section class="section" id="guias">
           <h2>Guías para personal clínico</h2>
-          <p class="intro">Documentos pensados para médicos, enfermería y staff. Los manuales técnicos están en la versión de ingeniería biomédica.</p>
-          <div class="doclist" id="guias-lista"></div>
+          <p class="intro">Manuales de capacitación de los cuatro equipos, con niveles de respuesta, alarmas, listas de preparación para el traslado y simulacros. Los manuales técnicos están en la versión de ingeniería biomédica.</p>
+          <div class="doclist doclist--2" id="guias-lista"></div>
         </section>
       </main>
     </div>
@@ -244,31 +244,32 @@
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130233000"></script>
-<script src="js/app.js?v=20261130233000"></script>
+<script src="js/datos.js?v=20261130235000"></script>
+<script src="js/app.js?v=20261130235000"></script>
 <script>
   if (iniciarPagina({ vista: "clinico" })) {
     Sesion.cambiarPerfil("clinico");
 
-    // Guías de las 4 tecnologías cuyo público es personal clínico (no solo ingeniería)
-    const esClinico = d => /enfermer|médic|medic|intensiv|camiller|farmacia|limpieza|terapia|responsables/i
-      .test(d.publico.replace(/ingenier[ií]a (biom[eé]dica|hospitalaria)/gi, ""));
+    // Manuales de capacitación de las 4 tecnologías seleccionadas
     const docIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>';
     const dlIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
-    document.getElementById("guias-lista").innerHTML = SELECCIONADAS.flatMap(id =>
-      ETAPA3[id].documentos.filter(esClinico).map(d => `
-        <article class="doc">
+    document.getElementById("guias-lista").innerHTML = SELECCIONADAS.map(id => {
+      const m = ETAPA3[id].manuales.find(x => x.tipo === "capacitacion");
+      return `
+        <article class="doc doc--manual">
           <div class="doc__icon">${docIcon}</div>
           <div class="doc__body">
-            <strong>${d.titulo} · ${EQUIPOS[id].nombre}</strong>
-            <span class="doc__meta">${d.publico}${d.fase ? " · " + d.fase : ""}</span>
-            ${d.contenido ? `<p>${d.contenido}</p>` : ""}
-            ${d.archivo
-              ? `<a class="doc__btn" href="${d.archivo}" download>${dlIcon} Descargar</a>`
-              : `<span class="doc__btn is-disabled" aria-disabled="true">Disponible próximamente</span>`}
+            <span class="doc__kind">${EQUIPOS[id].nombre}</span>
+            <strong>${m.titulo} · ${ETAPA3[id].modelo}</strong>
+            <span class="doc__meta">${m.publico}</span>
+            <p>${m.contenido}</p>
+            <div class="doc__actions">
+              <a class="doc__btn" href="${m.archivo}" target="_blank" rel="noopener">Abrir</a>
+              <a class="doc__btn doc__btn--ghost" href="${m.archivo}" download>${dlIcon} Descargar</a>
+            </div>
           </div>
-        </article>`)
-    ).join("");
+        </article>`;
+    }).join("");
   }
 </script>
 </body>

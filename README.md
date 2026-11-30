@@ -48,15 +48,13 @@ El caso está inspirado en el Hospital Metropolitano de Monterrey.
 ├── img/
 │   ├── logo.svg
 │   └── flujo-uci-hvac.png  Diagrama de flujo de conversión
-├── manuales/               (pendiente) PDFs de manuales y guías
+├── manuales/               Manual técnico y de capacitación de cada tecnología (PDF)
 └── .nojekyll               Necesario para GitHub Pages
 ```
 
-## Cómo agregar los manuales
+## Manuales
 
-1. Crear la carpeta `manuales/` y subir ahí los PDFs.
-2. En `js/datos.js`, escribir la ruta del PDF en el campo `archivo` del documento (tecnologías seleccionadas) o en `manuales.tecnico` / `manuales.capacitacion` (las demás). Ejemplo: `"manuales/ventilador/manual-tecnico.pdf"`.
-3. Si el campo se deja vacío (`""`), el botón muestra "Disponible próximamente".
+Cada tecnología seleccionada tiene un manual técnico y uno de capacitación en `manuales/`. Se muestran en la sección Manuales de su ficha; los de capacitación también aparecen en la versión de personal clínico. Para cambiar un PDF, se reemplaza el archivo con el mismo nombre; las rutas están en el campo `manuales` de cada tecnología en `js/datos.js`.
 
 ## Publicación
 
