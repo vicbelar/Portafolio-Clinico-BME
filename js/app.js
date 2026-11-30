@@ -53,9 +53,9 @@ function renderArbol(equipoActual) {
   }).join("");
 }
 
-/* Resalta el botón lateral de la sección visible */
+/* Resalta la pestaña de la sección visible */
 function activarScrollSpy() {
-  const todos = [...document.querySelectorAll(".rightnav a[href^='#']")];
+  const todos = [...document.querySelectorAll(".tabs a[href^='#']")];
   if (!todos.length) return;
 
   const marcar = () => {
@@ -72,7 +72,21 @@ function activarScrollSpy() {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
       actual = secciones[secciones.length - 1];
     }
-    links.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + actual.id));
+    links.forEach(a => {
+      const activo = a.getAttribute("href") === "#" + actual.id;
+      a.classList.toggle("is-active", activo);
+      if (activo) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+
+    // En celular las pestañas se desplazan de lado: mantener visible la activa
+    const activa = links.find(a => a.classList.contains("is-active"));
+    const fila = activa && activa.parentElement;
+    if (fila && fila.scrollWidth > fila.clientWidth) {
+      const izq = activa.offsetLeft, der = izq + activa.offsetWidth;
+      if (izq < fila.scrollLeft || der > fila.scrollLeft + fila.clientWidth) {
+        fila.scrollLeft = izq - (fila.clientWidth - activa.offsetWidth) / 2;
+      }
+    }
   };
 
   window.addEventListener("scroll", marcar, { passive: true });

@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130061515" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130061515">
+  <link rel="icon" href="img/logo.svg?v=20261130180000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130180000">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130061515" alt="">
+        <img src="img/logo.svg?v=20261130180000" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -54,6 +54,17 @@
         <div class="hero__meta" id="eq-meta"></div>
       </div>
     </div>
+
+    <!-- PESTAÑAS DE SECCIÓN (fijas al hacer scroll) -->
+    <nav class="tabs" aria-label="Secciones de la página">
+      <div class="tabs__inner">
+        <a href="#tecnologia">Tecnología</a>
+        <a href="#evaluacion" id="nav-evaluacion" hidden>Evaluación</a>
+        <a href="#contingencia">Contingencia</a>
+        <a href="#manuales" id="nav-manuales" hidden>Manuales</a>
+        <a href="#normativa">Normativa</a>
+      </div>
+    </nav>
 
     <div class="content-wrap">
       <main>
@@ -135,25 +146,14 @@
         </section>
       </main>
 
-      <!-- BOTONES DE SECCIÓN (fijos al hacer scroll) -->
-      <nav class="rightnav" aria-label="Secciones de la página">
-        <div class="rightnav__inner">
-          <div class="rightnav__title">En esta página</div>
-          <a href="#tecnologia">Tecnología</a>
-          <a href="#evaluacion" id="nav-evaluacion" hidden>Evaluación</a>
-          <a href="#contingencia">Contingencia</a>
-          <a href="#manuales" id="nav-manuales" hidden>Manuales</a>
-          <a href="#normativa">Normativa</a>
-        </div>
-      </nav>
     </div>
 
     <footer class="site-foot">© <span id="anio"></span> Gestión Clínica · Seguimiento de contingencias</footer>
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130061515"></script>
-<script src="js/app.js?v=20261130061515"></script>
+<script src="js/datos.js?v=20261130180000"></script>
+<script src="js/app.js?v=20261130180000"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const id = EQUIPOS[params.get("equipo")] ? params.get("equipo") : "ventilador";

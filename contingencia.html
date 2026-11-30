@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="img/logo.svg?v=20261130061515" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261130061515">
+  <link rel="icon" href="img/logo.svg?v=20261130180000" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css?v=20261130180000">
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
   <aside class="sidebar" aria-label="Navegación principal">
     <a class="sidebar__brand" href="contingencia.html">
       <div class="brand-mark" aria-hidden="true">
-        <img src="img/logo.svg?v=20261130061515" alt="">
+        <img src="img/logo.svg?v=20261130180000" alt="">
       </div>
       <div><strong>Gestión Clínica</strong><span>Seguimiento de contingencias</span></div>
     </a>
@@ -54,10 +54,20 @@
         <div class="hero__meta">
           <span class="hero__chip">Hospital Metropolitano</span>
           <span class="hero__chip">Cuidados intensivos</span>
-          <span class="hero__chip">Contingencia: falla eléctrica</span>
+          <span class="hero__chip">Causa: falla eléctrica</span>
         </div>
       </div>
     </div>
+
+    <!-- PESTAÑAS DE SECCIÓN (fijas al hacer scroll) -->
+    <nav class="tabs" aria-label="Secciones de la página">
+      <div class="tabs__inner">
+        <a href="#contexto">Contexto</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#protocolo">Protocolo</a>
+        <a href="#normativa">Normativa</a>
+      </div>
+    </nav>
 
     <div class="content-wrap">
       <main>
@@ -70,8 +80,8 @@
           <dl class="facts">
             <div><dt>Hospital inspirado en</dt><dd>Hospital Metropolitano de Monterrey</dd></div>
             <div><dt>Área clínica</dt><dd>Cuidados intensivos</dd></div>
-            <div><dt>Detonante</dt><dd>Sistema HVAC (calefacción, ventilación y aire acondicionado)</dd></div>
-            <div><dt>Contingencia</dt><dd>Falla eléctrica</dd></div>
+            <div><dt>Contingencia</dt><dd>Falla en el sistema HVAC (calefacción, ventilación y aire acondicionado)</dd></div>
+            <div><dt>Causa</dt><dd>Falla eléctrica que deja sin funcionamiento al HVAC</dd></div>
           </dl>
 
           <div class="callout">
@@ -87,7 +97,7 @@
             <div class="stat stat--accent"><span class="stat__value">48</span><span class="stat__label">RPN</span></div>
           </div>
           <p><strong>Efecto clínico.</strong> Los pacientes de la UCI son críticos y, en su mayoría, están sedados e intubados. Sin regulación de la ventilación y la temperatura, su propia regulación térmica se ve afectada y la temperatura corporal aumenta; además, algunas máquinas generan calor que eleva aún más la temperatura del área. Aumenta la posibilidad de contaminación cruzada entre cubículos —con infecciones y propagación de bacterias— y la humedad, lo que favorece hongos y flema en los ventiladores mecánicos.</p>
-          <p class="muted">Causa identificada: falla eléctrica.</p>
+          <p class="muted">Causa identificada: falla eléctrica que deja sin funcionamiento al sistema HVAC.</p>
 
           <h3>Validación con personal médico</h3>
           <p>Se aplicó un cuestionario a dos médicos que trabajaron en el Hospital Metropolitano y que tuvieron interacción con la UCI y con situaciones de fallas eléctricas, ventilación o control de temperatura.</p>
@@ -131,8 +141,8 @@
 
           <h3>Diagrama de flujo de conversión</h3>
           <figure class="flow">
-            <a href="img/flujo-uci-hvac.png?v=20261130061515" target="_blank" rel="noopener">
-              <img src="img/flujo-uci-hvac.png?v=20261130061515" alt="Diagrama de flujo de la reconversión operativa de la UCI en cinco fases: identificación de la falla, preparación para la reubicación, traslado, atención durante la falla, y verificación y restablecimiento." loading="lazy">
+            <a href="img/flujo-uci-hvac.png?v=20261130180000" target="_blank" rel="noopener">
+              <img src="img/flujo-uci-hvac.png?v=20261130180000" alt="Diagrama de flujo de la reconversión operativa de la UCI en cinco fases: identificación de la falla, preparación para la reubicación, traslado, atención durante la falla, y verificación y restablecimiento." loading="lazy">
             </a>
             <figcaption>Haz clic en el diagrama para verlo en tamaño completo.</figcaption>
           </figure>
@@ -318,120 +328,124 @@
             </div>
           </div>
 
-          <h3>Verificación de cumplimiento regulatorio</h3>
-          <div class="compliance">
-            <article class="comp">
-              <header class="comp__head"><b>Ley General de Salud y Reglamento de Insumos para la Salud</b><span class="pill">Secretaría de Salud / COFEPRIS</span></header>
+          <div class="comp-toolbar">
+            <h3>Verificación de cumplimiento regulatorio</h3>
+            <button type="button" class="comp-toggle" id="comp-toggle" aria-controls="compliance">Abrir todas</button>
+          </div>
+          <p class="muted comp-hint">Haz clic en una norma para ver su alcance, cómo se cumple y los posibles conflictos.</p>
+          <div class="compliance" id="compliance">
+            <details class="comp">
+              <summary class="comp__head"><b>Ley General de Salud y Reglamento de Insumos para la Salud</b><span class="pill">Secretaría de Salud / COFEPRIS</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>LGS arts. 204 y 376; RIS arts. 82, 83, 179 y 180. Aplica a las 4 tecnologías.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Solo se adquieren equipos con registro sanitario vigente: Mindray SV800, Fresenius Agilia SP MC WiFi, GE CARESCAPE Canvas y Baxter Progressa lo tienen. B. Braun, Mindray BeneFusion, Spacelabs y Stryker se descartaron por no tenerlo.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>El requisito regulatorio se impone al puntaje técnico: en bombas, B. Braun (27 pts) y Mindray (26 pts) superaron a Fresenius (23 pts) y quedaron fuera.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Condiciones ambientales</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Condiciones ambientales</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>5.2.12 y 5.2.12.1: temperatura estable entre 24 y 28 °C, filtros de alta eficiencia, al menos seis circulaciones y dos recambios de aire por hora, y humedad entre 30 y 60 %. Aplica al área durante la falla y al área receptora.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Estos rangos son los umbrales de activación del protocolo. El área receptora debe cumplirlos antes de recibir pacientes, y los pacientes regresan solo cuando la UCI vuelve a estar en rango.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Los equipos operan de 10 a 40 °C y hasta 90–95 % HR, mucho más allá de lo que permite la norma. Se toma el rango de la norma, no el del equipo, porque protege al paciente.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Instalaciones del cubículo</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Instalaciones del cubículo</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>5.2.5: al menos 16 contactos grado médico por cubículo. 5.2.6: dos tomas de oxígeno, una de aire comprimido y dos de aspiración. 5.2.11: energía eléctrica ininterrumpida. Aplica a ventilador, bombas, monitor y cama.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>La lista de verificación del área receptora revisa contactos, tomas de gases y su presión (≈ 40–87 psi para el SV800) y la conexión a energía ininterrumpida.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Las áreas receptoras (recuperación, urgencias) pueden no tener 16 contactos por cama. Las bombas se montan en un rack conectado a un contacto propio del circuito crítico, evitando extensiones.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Traslado y espacio</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Traslado y espacio</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>5.2.2: puertas y pasillos con dimensiones para el paso de pacientes y equipo. 5.2.3: espacio en el cubículo para cama, equipos y personal. Aplica sobre todo a la cama.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Se miden puertas, pasillos y elevadores contra la cama Progressa (223.5 cm de largo) y se verifica el espacio para cama, ventilador, bombas y monitor.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>La norma no da medidas mínimas, solo pide que sean “óptimas”, así que el criterio se toma de las dimensiones de los equipos seleccionados.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Comunicación con la central</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Comunicación con la central</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>5.2.9: la central de enfermeras debe tener un sistema de comunicación bidireccional y de alarma conectado a cada cubículo. Aplica a monitor, bombas y cama.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>El monitor se conecta a la central por la red Unity, las bombas por WiFi al software de gestión Vigilant y la cama al llamado de enfermería. La central y los switches de red tienen UPS.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Si el área receptora no está conectada a la central de la UCI, se pierde la vigilancia remota; en ese caso se asigna personal de enfermería fijo junto a los pacientes trasladados.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Apéndice A (UCI adultos)</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Apéndice A (UCI adultos)</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>A.1.3: cama de múltiples posiciones, preferentemente con báscula. A.2.10: monitor con ECG, presión invasiva y no invasiva, temperatura y oximetría. A.2.11: monitor de transporte. A.2.14: ventilador de presión y volumen. A.2.15: ventilador de transporte.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>La Progressa tiene báscula integrada. El GE Canvas cubre los parámetros de A.2.10 y el Patient Data Module funciona como monitor de transporte. El SV800 ventila por presión y por volumen.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>El Apéndice A pide un ventilador de transporte aparte. Para adultos se conserva el ventilador de transporte del hospital, y el SV800, con 180 a 360 min de batería, sirve como respaldo.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Apéndice C (UCIN)</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Apéndice C (UCIN)</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>C.2.4: bombas de microinfusión de jeringa que programen al menos 0.1 mL/h. Aplica a las bombas.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>La Agilia SP MC programa desde 0.1 mL/h, y desde 0.01 mL/h si la biblioteca limita el peso máximo a 20 kg.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Cumple justo en el mínimo. Para neonatos se configura la biblioteca con límite de peso para trabajar con 0.01 mL/h.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-025-SSA3-2013 · Documentación y capacitación</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-025-SSA3-2013 · Documentación y capacitación</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>5.3.1.3: el médico responsable diseña y participa en programas de capacitación. 5.3.1.5.1 y 5.3.1.5.5: bitácora de mantenimiento y manuales de funcionamiento disponibles. Aplica a las 4 tecnologías.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Las guías rápidas, manuales y formatos cubren cada equipo. Los simulacros quedan en el programa de capacitación y las pruebas posteriores a la contingencia se registran en la bitácora de mantenimiento.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Varios manuales de fabricante solo están en inglés. Las guías rápidas en español los complementan, pero no los sustituyen.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-001-SEDE-2012</b><span class="pill">Secretaría de Energía</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-001-SEDE-2012</b><span class="pill">Secretaría de Energía</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>Art. 517: instalaciones en lugares de atención de la salud (sistema eléctrico esencial y circuito crítico). Aplica a las 4 tecnologías.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Los cuatro equipos se conectan a contactos del circuito crítico, respaldado por la planta de emergencia. La batería de cada equipo cubre el tiempo de transferencia y el traslado.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>El HVAC normalmente no está en el circuito crítico: si la falla es eléctrica, la planta mantiene los equipos, pero no necesariamente el aire acondicionado.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>NOM-045-SSA2-2005</b><span class="pill">Secretaría de Salud</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>NOM-045-SSA2-2005</b><span class="pill">Secretaría de Salud</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>Prevención y control de infecciones nosocomiales. Aplica a la cama y al área receptora.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Limpieza y desinfección del área receptora, de la cama y del colchón antes de recibir pacientes y antes del retorno a la UCI, y revisión de los filtros de entrada de aire del ventilador después de la contingencia.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Sin HVAC el aire deja de filtrarse y el riesgo de infección aumenta con el tiempo, otra razón para no prolongar la estancia fuera de rango.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>ANSI/ASHRAE/ASHE 170-2025</b><span class="pill pill--intl">ASHRAE</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>ANSI/ASHRAE/ASHE 170-2025</b><span class="pill pill--intl">ASHRAE</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>Parámetros de diseño para cuidados críticos (Tabla 7-1). Aplica al área.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>Se usa como referencia técnica para verificar recambios de aire y filtración antes de reabrir la UCI.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>ASHRAE recomienda 21–24 °C y la NOM-025 pide 24–28 °C. Para la activación y el retorno manda la NOM-025, obligatoria en México; ASHRAE se usa para lo que la norma mexicana no detalla.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>IEC 60601-1-8</b><span class="pill pill--intl">IEC</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>IEC 60601-1-8</b><span class="pill pill--intl">IEC</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>Cláusula 6.1.2: prioridad de las condiciones de alarma. Aplica al monitor y a las bombas.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>El GE Canvas muestra alarmas por prioridad a 360° y la guía rápida de enfermería explica cómo responder a cada nivel.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Con varios equipos trasladados a la vez aumenta el riesgo de fatiga de alarmas; la guía fija qué alarmas se atienden primero.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>ISO 80601-2-12</b><span class="pill pill--intl">ISO</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>ISO 80601-2-12</b><span class="pill pill--intl">ISO</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>Cláusula 201.11.8: interrupción del suministro eléctrico. Aplica al ventilador.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>El SV800 cambia a batería sin interrumpir la ventilación: 180 min con una batería y 360 min con dos. Su turbina integrada ventila aunque falle el aire comprimido.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Con una sola batería cubre 3 h; se adquiere con dos para cubrir fallas prolongadas y traslados.</dd></div>
               </dl>
-            </article>
-            <article class="comp">
-              <header class="comp__head"><b>IEC 60601-2-24</b><span class="pill pill--intl">IEC</span></header>
+            </details>
+            <details class="comp">
+              <summary class="comp__head"><b>IEC 60601-2-24</b><span class="pill pill--intl">IEC</span><svg class="comp__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <dl>
                 <div><dt>Artículo y alcance</dt><dd>Cláusula 201.12.1: exactitud del flujo y requisitos de alarma de oclusión. Aplica a las bombas.</dd></div>
                 <div><dt>Cómo se cumple</dt><dd>La Agilia ofrece ±1 % en el mecanismo (±2 % con jeringa). Como su alarma de oclusión a flujo bajo es la más lenta, en infusiones críticas se usan jeringas de 20 mL y el umbral más bajo. Antes de reincorporar cada bomba se prueban exactitud y oclusión.</dd></div>
                 <div><dt>Posibles conflictos</dt><dd>Los datos del fabricante se midieron a 20 °C; con calor la exactitud puede variar, por eso la prueba posterior es obligatoria.</dd></div>
               </dl>
-            </article>
+            </details>
           </div>
 
           <h3>Referencias</h3>
@@ -440,25 +454,15 @@
         </section>
       </main>
 
-      <!-- BOTONES DE SECCIÓN (fijos al hacer scroll) -->
-      <nav class="rightnav" aria-label="Secciones de la página">
-        <div class="rightnav__inner">
-          <div class="rightnav__title">En esta página</div>
-          <a href="#contexto">Contexto</a>
-          <a href="#tecnologias">Tecnologías</a>
-          <a href="#protocolo">Protocolo</a>
-          <a href="#normativa">Normativa</a>
-        </div>
-      </nav>
     </div>
 
     <footer class="site-foot">© <span id="anio"></span> Gestión Clínica · Seguimiento de contingencias</footer>
   </div>
 </div>
 
-<script src="js/datos.js?v=20261130061515"></script>
-<script src="js/referencias.js?v=20261130061515"></script>
-<script src="js/app.js?v=20261130061515"></script>
+<script src="js/datos.js?v=20261130180000"></script>
+<script src="js/referencias.js?v=20261130180000"></script>
+<script src="js/app.js?v=20261130180000"></script>
 <script>
   if (iniciarPagina()) {
     // Las 4 tecnologías seleccionadas (Etapa 3)
@@ -486,6 +490,19 @@
         </a>`).join("");
 
     renderReferencias(document.getElementById("referencias"));
+
+    // Botón "Abrir todas / Cerrar todas" de las tarjetas de cumplimiento
+    const tarjetas = [...document.querySelectorAll("#compliance details")];
+    const btnTodas = document.getElementById("comp-toggle");
+    const actualizarBoton = () => {
+      btnTodas.textContent = tarjetas.every(d => d.open) ? "Cerrar todas" : "Abrir todas";
+    };
+    btnTodas.addEventListener("click", () => {
+      const abrir = !tarjetas.every(d => d.open);
+      tarjetas.forEach(d => { d.open = abrir; });
+      actualizarBoton();
+    });
+    tarjetas.forEach(d => d.addEventListener("toggle", actualizarBoton));
   }
 </script>
 </body>
